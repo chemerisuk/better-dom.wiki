@@ -1,10 +1,9 @@
-# Microtemplating
 HTML strings are boring and complex, they take a lot of space. Let's fix that with [emmet](http://emmet.io/):
 
 ```
-{nav}{ul}{li}{/li}{/ul}{/nav} -> nav>ul>li
-{form id="search" class="wide"}{/form} -> form#search.wide
-{ul}{li class="item1"}{/li}{li class="item2"}{/li}{li class="item3"}{/li}{/ul} -> ul>li.item$*3
+<nav><ul><li></li></ul></nav> -> nav>ul>li
+<form id="search" class="wide"></form> -> form#search.wide
+<ul><li class="item1"></li><li class="item2"></li><li class="item3"></li></ul> -> ul>li.item$*3
 ```
 
 Because of code size emmet expressions support is only for HTML strings for now. Take a look at the [emmet cheat sheet](http://docs.emmet.io/cheat-sheet/) for more examples.
