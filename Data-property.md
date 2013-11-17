@@ -10,20 +10,14 @@ el.data("key2"); // => {a: "b"}
 el.data("key3"); // => 123
 ```
 
-If an element has HTML5 data-* attribute, it will be grabbed automatically.
+If an element has HTML5 data-* attribute, it will be grabbed automatically. Special object notation syntax is supported as well.
 
 ```html
 <div id="group" data-db-id="111">...</div>
+<div id="el" data-obj="a=23;b=abc">...</div>
 ...
 <script>
 DOM.find("#group").data("db-id"); // => "111"
-</script>
-```
-Such attributes support special object notation syntax:
-```html
-<div id="group" data-obj="a=23;b=abc">...</div>
-...
-<script>
-DOM.find("#group").data("obj"); // => {a: "23", b: "abc"}
+DOM.find("#el").data("obj"); // => {a: "23", b: "abc"}
 </script>
 ```
