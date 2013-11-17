@@ -19,3 +19,11 @@ If an element has HTML5 data-* attribute, it will be grabbed automatically.
 DOM.find("#group").data("db-id"); // => "111"
 </script>
 ```
+Such attributes support special object notation syntax:
+```html
+<div id="group" data-obj="a=23;b=abc">...</div>
+...
+<script>
+DOM.find("#group").data("obj"); // => {a: "23", b: "abc"}
+</script>
+```
