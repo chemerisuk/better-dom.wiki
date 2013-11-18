@@ -4,9 +4,9 @@ Event handling is a big part of coding for DOM. There are some features included
 Event callbacks loose the event object argument that improves testability of code.
 
     // NOTICE: handler don't have e as the first argument
-    input.on("click", function() {...});
+    input.on("click", function(target, defaultPrevented) {...});
     // NOTICE: using of array to pass event properties into callback
-    input.on("keydown", ["which", "altKey"], function(which, altKey) {...});
+    input.on("keydown", function(which, altKey) {...}, ["which", "altKey"]);
 
 ### Correct return false interpretation
 jQuery has strange behavior of event handler that returns false which is a [cause of confusion](http://fuelyourcoding.com/jquery-events-stop-misusing-return-false/) for a lot of people. This library has standards-based behavior and does what everybody expects.
