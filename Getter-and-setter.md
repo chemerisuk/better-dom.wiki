@@ -38,4 +38,4 @@ link.get("href"); // => "https://github.com/chemerisuk/better-dom/wiki/Getter-an
 link.get("data-attr"); // => "test"
 ```
 
-### Special case for getting element's "value"
+### Working with element's "value"
