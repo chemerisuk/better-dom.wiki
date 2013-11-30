@@ -20,12 +20,12 @@ DOM.extend(".tabs", {
         this.on("click li", this.onTabClick);
     },
     onTabClick: function(target) {
-        var contents = this.next(".tabs-content").children();
+        var content = this.next(".tabs-content").children();
 
         this.children().each(function(tab, index) {
             if (tab === target) {
                 tab.addClass("active");
-                contents.toggle(function(content, i) { return i === index });
+                content.toggle(function(_, i) { return i === index });
             } else {
                 tab.removeClass("active");
             }
