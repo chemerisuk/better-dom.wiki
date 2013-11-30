@@ -33,3 +33,6 @@ DOM.extend(".tabs", {
     }
 });
 ```
+Nothing new, right? But the most interesting part will happen when you'll try to insert a new tab widget on your page via better-dom, jQuery or any other javascript framework (including usage of native APIs as well). The widget starts to work immediately.
+
+Live extensions are self-contained, so do not force to use some specific method to work with DOM on your page. 
