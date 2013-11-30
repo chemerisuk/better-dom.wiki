@@ -1,6 +1,6 @@
-In jQuery there is a notion of live events. They used to attach event listeners on current and a future content. But there are a lot of cases when more flexibility is required. For instance, making plugins that insert new elements into the document tree so it requires an initialization call. To solve the problem I'd like to introduce live extensions.
+In jQuery there is a notion of live events. Behind the scenes they use event delegation to listen to existing and future elements. But there are a lot of cases when more flexibility is required. For instance, if a widget requires extra element(s) in the document tree then live events don't work. Therefore I'd like to introduce live extensions.
 
-The goal was to declare a component once and it should works for any future content despite on complexity of the widget. This is an important thing: because allows to write web pages declaratively. Ideal for ajax applications that are so popular at present.
+The goal was to declare an extension once and it should work for any future content despite on complexity of the widget. This is an important thing: because allows to write web pages declaratively. Ideal for ajax applications that are so popular at present.
 
 Let's take a look at the html below:
 ```
