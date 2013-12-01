@@ -38,4 +38,12 @@ link.get("href"); // => "https://github.com/chemerisuk/better-dom/wiki/Getter-an
 link.get("data-attr"); // => "test"
 ```
 
-### Working with element's "value"
+### Element's "value" shortcut
+Getter and setter have a special syntax for such common operations like setting `innerHTML` or `value`:
+```js
+input.set("better-dom"); // same as input.set("value", "better-dom")
+input.get(); // returns "better-dom"
+
+div.set("<p>Live extensions playground</p>"); // same as div.set("innerHTML", "<p>Live extensions playground</p>")
+div.get(); // returns "<p>Live extensions playground</p>"
+```
