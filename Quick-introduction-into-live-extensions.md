@@ -13,7 +13,7 @@ Let's take a look at the html below:
     <li aria-hidden="true">Tab 2 content</li>
 <ul>
 ```
-This is kind of typical markup for the tab widget. But such component requires addition interaction, like making only current tab content to be visible. To achieve it we could use the live extension below:
+This is kind of typical markup for the tab widget. But such component requires addition interaction, like making only the active tab content to be visible. To achieve it we could use the live extension below:
 ```js
 DOM.extend(".tabs", {
     constructor: function() {
