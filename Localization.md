@@ -1,12 +1,12 @@
 Developing a UI widget often requires localization. There are 2 methods in better-dom that help to achieve the goal: **DOM.importStrings** and **$Element.i18n**.
 
 ### Typical workflow
-**DOM.importStrings** is used to register localized strings for a specific language. So the line below is used to make `"Hello World!"` strings to `"Привет мир!"` on russian-speaking web pages:
+**DOM.importStrings** is used to register localized strings for a specific language. So the line below is used to make `"Hello World!"` strings to be `"Привет мир!"` on russian-speaking web pages:
 ```js
 DOM.importStrings("ru",  "Hello World!", "Привет мир!");
 ```
 
-Whenever a HTML element has a text string that may vary depending on language - use **i18n** with english form of the string. English strings have role of resource keys. 
+Whenever an element has a text string that varies depending on user language - use **i18n** with english form of the string. English strings have role of resource keys, so could be used to find a localized representation: 
 
 ```js
 label.i18n("Hello World!"); // displays "Hello World!"
@@ -17,7 +17,7 @@ You could use parametrized strings via `${param}` variables and retrieve current
 
 ```js
 label.i18n("Hello ${user}!", {user: "Maksim"});
-label.i18n(); // getter, returns "Hello ${user}!" string
+label.i18n(); // getter, returns "Hello ${user}!"
 ```
 ### Behind the scenes
 All strings are actually stored in css and `:before` pseudoelement is used to display them. So the code above actually create several css rules below:
