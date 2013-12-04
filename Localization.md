@@ -1,23 +1,29 @@
-Multilanguage support is often required for a live extension.
+Developing a UI widget often requires localization. There are 2 methods in better-dom that help to achieve the goal: **DOM.importStrings** and **$Element.i18n**.
 
-You can use parametrized strings via `${param}` variables:
+### Typical workflow
+**DOM.importStrings** is used to register localized strings for a specific language. So the line below is used to make `"Hello World!"` strings to `"Привет мир!"` on russian-speaking web pages:
+```js
+DOM.importStrings("ru",  "Hello World!", "Привет мир!");
+```
 
-    span.i18n("Hello ${user}!", {user: "Maksim"});
+Whenever a HTML element has a text string that may vary depending on language - use **i18n** with english form of the string. English strings have role of resource keys. 
 
-`DOM.importStrings` allows to add a localized strings which may be displayed depending of a page language.
+```js
+label.i18n("Hello World!"); // displays "Hello World!"
+label.set("lang", "ru"); // now the element displays "Привет мир!"
+```
 
-    DOM.importStrings("ru",  "Hello!", "Привет!");
+You could use parametrized strings via `${param}` variables and retrieve current string when no arguments are specified:
 
-To change a string language manually use setter with `lang` parameter.
-
-    span.set("lang", "ru");
-    // now the span displays "Привет!"
-    DOM.find("html").set("lang", "ru");
-    // the line changes language globally
-
+```js
+label.i18n("Hello ${user}!", {user: "Maksim"});
+label.i18n(); // getter, returns "Hello ${user}!" string
+```
 ### Behind the scenes
 All strings are actually stored in css and `:before` pseudoelement is used to display them. So the code above actually create several css rules below:
 
-    [data-i18n]:before {content: attr(data-i18n)}
-    [data-i18n="Hello!"]:lang(ru):before {content: "Привет!"}
-    [data-i18n="Hello ${user}!"]:before {content: "Hello " attr(data-user) "!"}
+```css
+[data-i18n]:before {content: attr(data-i18n)}
+[data-i18n="Hello World!"]:lang(ru):before {content: "Привет мир!"}
+[data-i18n="Hello ${user}!"]:before {content: "Hello " attr(data-user) "!"}
+```
