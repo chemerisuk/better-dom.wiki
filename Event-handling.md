@@ -35,7 +35,8 @@ In better-dom there is no shortcuts like `click()`, `focus()`, `submit()` etc. t
 link.fire("click"); // clicks on the link
 link.on("click", function() { return false });
 link.fire("click"); // triggers the handler above but doesn't do a click
-``` 
+```
+
 ### Callback systems are brittle
 There are no callback arrays, so any event listener can't break another one (read a [nice article](http://dean.edwards.name/weblog/2009/03/callbacks-vs-events/) for additional details).
 ```js
