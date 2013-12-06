@@ -1,0 +1,10 @@
+There is a different technology with the similar goal of writing web pages declaratively called “Web Components”. Work on the spec started several years ago, and it has interesting stuff apart from custom elements.
+
+My thoughts on the spec:
+* in web components every widget has to have an it’s own tag name, that could be cause of confusion (just imagine a situation when there are several completely different implementations for a <tabs> tag for instance)
+not possible to extend existing elements to make things like polyfills
+* shadow DOM could have problems with SEO, but the community is debating about adding an option to disable it on demand
+* native support is limited to Chrome and polyfill supports IE10+, so the technology works only for quite modern browser stack
+* it’s still quite complex at present (new css selectors, new javascript apis etc.)
+
+On the other hand web components are actually a subset of live extensions, because the last ones are more flexible. Potentially other technologies like scoped styles or shadow DOM could be used with live extensions in future as well, when they’ll have better browser support.
