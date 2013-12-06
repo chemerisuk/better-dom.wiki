@@ -3,7 +3,7 @@ There is a different technology with the similar goal of writing web pages decla
 My thoughts on the spec:
 * in web components every widget has to have an it’s own tag name, that could be cause of confusion (just imagine a situation when there are several completely different implementations for a <tabs> tag for instance)
 * not possible to extend existing elements to make things like polyfills
-* shadow DOM could have problems with SEO, but [the community is debating about adding an option to disable it on demand](https://github.com/Polymer/polymer/issues/222)
+* [shadow DOM](http://www.w3.org/TR/components-intro/#shadow-dom-section) could have problems with SEO, but [the community is debating about adding an option to disable it on demand](https://github.com/Polymer/polymer/issues/222)
 * native support is limited to Chrome and [polyfill supports IE10+](http://www.polymer-project.org/compatibility.html), so the technology works only for quite modern browser stack
 * it’s still quite complex at present (new css selectors, new javascript apis etc.)
 
