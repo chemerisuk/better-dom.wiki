@@ -1,4 +1,4 @@
-There is a different technology with the similar goal of writing web pages declaratively called “Web Components”. Work on the spec started several years ago, and it has interesting stuff apart from custom elements.
+There is a different technology with the similar goal of writing web pages declaratively called “[Web Components](http://www.w3.org/TR/components-intro/)”. Work on the spec started several years ago, and it has interesting stuff apart from custom elements.
 
 My thoughts on the spec:
 * in web components every widget has to have an it’s own tag name, that could be cause of confusion (just imagine a situation when there are several completely different implementations for a <tabs> tag for instance)
