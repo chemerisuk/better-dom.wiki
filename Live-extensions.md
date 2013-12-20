@@ -1,38 +1,43 @@
-In jQuery there is a notion of live events. Behind the scenes they use event delegation to listen to existing and future elements. But there are a lot of cases when more flexibility is required. For instance, if a widget requires extra element(s) in the document tree then live events don't work. Therefore I'd like to introduce live extensions.
+jQuery knows a concept called “live events”. Using the idea of event delegation they enabled developers to handle existing and future elements. But there are a lot of cases when more flexibility is required. For example, delegated events fall short when the DOM needs to be mutated in order to initialize a widget. Therefore I'd like to introduce live extensions.
 
-The goal was to declare an extension once and it should work for any future content despite on complexity of the widget. This is an important thing: because allows to write web pages declaratively. Ideal for ajax applications that are so popular at present.
+Let’s look at a simple example. The task is to implement a fully-customizable tooltip. `:hover` presudoselector doesn’t help in this case, because position of a tooltip is changing depending on mouse cursor. Event delegation doesn’t fit well too — it’s **very** expensive to listen to **mouseover**/**mouseleave** for all elements in the document tree. Live extensions help to rescue:
 
-Let's take a look at the html below:
-```
-<ul class="tabs">
-    <li>Tab 1</li>
-    <li>Tab 2</li>
-</ul>
-<ul class="tabs-content">
-    <li>Tab 1 content</li>
-    <li aria-hidden="true">Tab 2 content</li>
-<ul>
-```
-This is kind of typical markup for the tab widget. But such component requires addition interaction, like making only the active tab content to be visible. To achieve it we could use the live extension below:
 ```js
-DOM.extend(".tabs", {
-    constructor: function() {
-        this.on("click li", this.onTabClick);
-    },
-    onTabClick: function(target) {
-        var content = this.next(".tabs-content").children();
+DOM.extend("[title]", {
+  constructor: function() {
+    var tooltip = DOM.create("span.custom-title");
 
-        this.children().each(function(tab, index) {
-            if (tab === target) {
-                tab.addClass("active");
-                content.toggle(function(_, i) { return i === index });
-            } else {
-                tab.removeClass("active");
-            }
-        });
-    }
+    // set the title's textContent and hide it initially
+    tooltip.set("textContent", this.get("title")).hide();
+
+    this
+      // remove legacy title
+      .set("title", null)
+      // store reference for quicker access
+      .data("tooltip", tooltip)
+      // register event handlers
+      .on("mouseenter", this.onMouseEnter, ["clientX", "clientY"])
+      .on("mouseleave", this.onMouseLeave)
+      // insert the title element into DOM
+      .append(tooltip);
+  },
+  onMouseEnter: function(x, y) {
+    this.data("tooltip").style({left: x, top: y}).show();
+  },
+  onMouseLeave: function() {
+    this.data("tooltip").hide();
+  }
 });
 ```
-Nothing new, right? But the most interesting part will happen when you'll try to insert a new tab widget on your page via better-dom, jQuery or any other javascript framework (including usage of native APIs as well). The widget starts to work immediately.
 
-Live extensions are self-contained, so do not force to use some specific method to work with DOM on your page.  It means they could be combined with any existing MV* framework and simplify your app logic by separation UI code into many small independent pieces.
+Then we could style `.custom-title` element in CSS:
+
+```css
+.custom-title {
+  position: fixed; /* required */
+  border: 1px solid #faebcc;
+  background: #faf8f0;
+}
+```
+
+But the most interesting part will happen when you'll try to insert a new element with a title attribute on your page. Custom tooltip will start to work **without any initialization** call.
