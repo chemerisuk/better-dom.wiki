@@ -41,3 +41,61 @@ Then we could style `.custom-title` element in CSS:
 ```
 
 But the most interesting part will happen when you'll try to insert a new element with a title attribute on your page. Custom tooltip will start to work **without any initialization** call.
+
+## Mocking a live extension with DOM.mock
+
+One of requirements for a high quality widget is tests coverage. To test a live extension you should use the `DOM.mock` function:
+
+```js
+var mockedTooltip = DOM.mock("div[title=123]");
+```
+
+The difference of this function with `DOM.create` is that it additionally synchronously initializes all elements that were enhanced via `DOM.extend` calls. Also it exposes all event handlers introduce by live extensions that are usually hidden:
+
+```html
+<div id="foo" title="foo"></div>
+```
+
+```js
+DOM.find("#foo").onMouseEnter; // => undefined
+DOM.mock("div#bar[title=bar]").onMouseEnter; // => function
+```
+
+Sometimes you need to create a fake "empty" instance of an element. Just use `DOM.mock()` without arguments to make such kind of object.
+
+## Writing tests for a live extension
+
+Using knowledge from the previous paragraph we could create a simple test (I'm using jasmine here):
+
+```js
+describe("custom tooltip", function() {
+
+var el;
+
+beforeEach(function() {
+  el = DOM.mock("div#foo[title=bar]");
+});
+
+it("should replace legacy tooltip", function() {
+  expect(el.get("title")).toBeFalsy();
+  expect(el.get("tooltip").get()).toBe("bar");
+});
+
+it("should show tooltip on mouse enter", function() {
+  var spy = spyOn(el.get("tooltip"), "show"),
+      styleSpy = spyOn(el, "style");
+
+  el.onMouseEnter(123, 321);
+  expect(styleSpy).toHaveBeenCalledWith({left: 123, top: 321});
+  expect(spy).toHaveBeenCalled();  
+});
+
+it("should hide tooltip on mouse leave", function() {
+  var spy = spyOn(el.get("tooltip"), "hide");
+
+  el.onMouseLeave();
+  expect(spy).toHaveBeenCalled();
+});
+
+});
+```
