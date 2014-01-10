@@ -50,7 +50,7 @@ One of requirements for a high quality widget is tests coverage. To test a live 
 var mockedTooltip = DOM.mock("div[title=123]");
 ```
 
-The difference of this function with `DOM.create` is that it additionally synchronously initializes all elements that were enhanced via `DOM.extend` calls. Also it exposes all event handlers introduce by live extensions that are usually hidden:
+The difference of this function from `DOM.create` is that it additionally _synchronously_ initializes elements that were enhanced via `DOM.extend` calls. Also the mothod exposes all event handlers that are usually hidden:
 
 ```html
 <div id="foo" title="foo"></div>
@@ -65,37 +65,36 @@ Sometimes you need to create a fake "empty" instance of an element. Just use `DO
 
 ## Writing tests for a live extension
 
-Using knowledge from the previous paragraph we could create a simple test (I'm using jasmine here):
+Using knowledge from the previous paragraph we could create a simple test suite (I'm using jasmine here):
 
 ```js
 describe("custom tooltip", function() {
 
-var el;
+  var el;
 
-beforeEach(function() {
-  el = DOM.mock("div#foo[title=bar]");
-});
+  beforeEach(function() {
+    el = DOM.mock("div#foo[title=bar]");
+  });
 
-it("should replace legacy tooltip", function() {
-  expect(el.get("title")).toBeFalsy();
-  expect(el.get("tooltip").get()).toBe("bar");
-});
+  it("should replace legacy tooltip", function() {
+    expect(el.get("title")).toBeFalsy();
+    expect(el.get("tooltip").get()).toBe("bar");
+  });
 
-it("should show tooltip on mouse enter", function() {
-  var spy = spyOn(el.get("tooltip"), "show"),
+  it("should show tooltip on mouse enter", function() {
+    var spy = spyOn(el.get("tooltip"), "show"),
       styleSpy = spyOn(el, "style");
 
-  el.onMouseEnter(123, 321);
-  expect(styleSpy).toHaveBeenCalledWith({left: 123, top: 321});
-  expect(spy).toHaveBeenCalled();  
-});
+    el.onMouseEnter(123, 321);
+    expect(styleSpy).toHaveBeenCalledWith({left: 123, top: 321});
+    expect(spy).toHaveBeenCalled();  
+  });
 
-it("should hide tooltip on mouse leave", function() {
-  var spy = spyOn(el.get("tooltip"), "hide");
+  it("should hide tooltip on mouse leave", function() {
+    var spy = spyOn(el.get("tooltip"), "hide");
 
-  el.onMouseLeave();
-  expect(spy).toHaveBeenCalled();
-});
-
+    el.onMouseLeave();
+    expect(spy).toHaveBeenCalled();
+  });
 });
 ```
