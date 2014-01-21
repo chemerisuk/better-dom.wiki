@@ -18,7 +18,7 @@ _.find(links, function(el) { return el.get("title") === "stop" });
 ```
 
 #### How to access event object in event listeners?
-The event object is not accessible directly, but you could read it's properties by specifying an extra array argument in event handlers:
+The event object is not accessible directly, but you can read it's properties by specifying an extra array argument in event handlers:
 ```js
 function handleKeyDown(which, shiftKey) {
   // use which to determine key code, and shiftKey to check if the shift key was pressed
@@ -32,3 +32,6 @@ button.on("click", function(target, canceled) {
   // handle button click here
 });
 ```
+
+#### Css is not the right place to manage language
+The i18n solution doesn’t aim to solve the multilanguage problem for a whole web page. It should be used in small independent widgets or components. For example, common validity messages for a form validation polyfill, date picker labels etc.
