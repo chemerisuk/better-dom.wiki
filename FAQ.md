@@ -1,4 +1,4 @@
-#### How to access native DOM element?
+#### How to access a native DOM element?
 You can use `legacy` method on elements and collections:
 ```js
 var foo = DOM.find("#foo");
@@ -33,5 +33,5 @@ button.on("click", function(target, canceled) {
 });
 ```
 
-#### Css is not the right place to manage language
+#### CSS is not the right place to manage language
 The i18n solution doesn’t aim to solve the multilanguage problem for a whole web page. It should be used in small independent widgets or components. For example, common validity messages for a form validation polyfill, date picker labels etc.
