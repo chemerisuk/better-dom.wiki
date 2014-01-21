@@ -1,0 +1,34 @@
+#### How to access native DOM element?
+You can use `legacy` method on elements and collections:
+```js
+var foo = DOM.find("#foo");
+
+foo.legacy(function(node) {
+  // use Hammer library to bind a swipe listener
+  Hammer(node).on("swipe", function(e) {
+    // handle swipe gesture here
+  }); 
+});
+```
+
+#### Can I use utility functions from Underscore or Lo-dash?
+Sure, and you don't need something like `$` function:
+```js
+_.find(links, function(el) { return el.get("title") === "stop" });
+```
+
+#### How to access event object in event listeners?
+The event object is not accessible directly, but you could read it's properties by specifying an extra array argument in event handlers:
+```js
+function handleKeyDown(which, shiftKey) {
+  // use which to determine key code, and shiftKey to check if the shift key was pressed
+};
+ 
+input.on("keydown", handleKeyDown, ["which", "shiftKey"]);
+```
+By default the argument is `["target", "defaultPrevented"]` (in better-dom 1.7 - `["target", "currentTarget", "defaultPrevented"]`), so no need to add the last argument to get access to these properties:
+```js
+button.on("click", function(target, canceled) {
+  // handle button click here
+});
+```
