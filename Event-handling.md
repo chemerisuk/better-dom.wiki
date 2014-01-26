@@ -1,36 +1,47 @@
-Event handling is a big part of coding for DOM. There are some features included into the library that help developers to avoid potential issues and keep their code easier to maintain.
+Event handling is a big part of the DOM. There are some features included into the library that help developers to avoid potential issues and keep their code more maintainable.
 
 ### Get rid of the event object
-Event callbacks loose the event object argument that improves testability of code.
+Having an event object in element listeners forces a developer who cares about testability to mock the first argument, or to create an extra function that passes only event properties used in the handler.
 ```js
-// NOTICE: handler don't have e as the first argument
-input.on("click", function(target, defaultPrevented) {...});
-// NOTICE: using of array to pass event properties into callback
-input.on("keydown", function(which, altKey) {...}, ["which", "altKey"]);
+var button = document.getElementById("foo");
+
+button.addEventListener("click", function(e) {
+  handleButtonClick(e.button);
+}, false);
 ```
+This is really annoying. What if we extracted the changing part as an argument? This would allow us to get rid of the extra function:
+```js
+var button = DOM.find("#foo");
+
+button.on("click", handleButtonClick, ["button"]);
+```
+By default, the event handler passes the `["target", "defaultPrevented"]` array, so no need to add the last argument to get access to these properties:
+```js
+button.on("click", function(target, canceled) {
+  // handle button click here
+});
+```
+
 ### Late binding
-Usually an event listener is bound when the `addEventListener` method is called. This causes trouble when the handler is changed. The library helps to solve the problem by allowing to listent to an event using _object property_ instead of just function.
+Late binding is a more flexible alternative to the regular event handlers that [exists in the W3C’s standard](http://www.w3.org/TR/DOM-Level-2-Events/events.html#Events-EventListener-handleEvent). It could be useful when you need frequent on and off method calls.
 ```js
-var link = DOM.find(".test-link"),
-    obj = {handleClick: function() { console.log("Hello!"); }};
+button._handleButtonClick = function() { alert("click!"); };
 
-link.on("click", obj, "handleClick");
-// every click on the link now logs "Hello!" into console
-obj.handleClick = function() { console.log("Hello, Maksim!"); }
-// every click on the link now logs "Hello, Maksim!" into console
+button.on("click", "_handleButtonClick");
+button.fire("click"); // shows "clicked" message
+button._handleButtonClick = null;
+button.fire("click"); // shows nothing
 ```
-### stopPropagation is evil
-If you need to call stopPropagation in an event handler in 95% situations you are doing something wrong. Solutions that utilize this function becomes to be complex, moreover they introduce compatability problems. Probably every experienced javascript developer had a issue where a third party script has blocked some useful event and there is no way to fix exept forking the extension's source code.
 
-That's why it's _not possible to call stopPropagation_ using better-dom. And this is not a bug _it's a feature_.
 ### Correct return false interpretation
-jQuery has strange behavior of event handler that returns false which is a [cause of confusion](http://fuelyourcoding.com/jquery-events-stop-misusing-return-false/) for a lot of people. This library has standards-based behavior and does what everybody expects.
+jQuery has strange behavior of event handler that returns false which is a [cause of confusion](http://fuelyourcoding.com/jquery-events-stop-misusing-return-false/) for a lot of people. Additionally to preventing a default action it [stops propagation](http://api.jquery.com/on/#event-handler) and this is not acceptable. Therefore the better-dom library has standards-based behavior and does what everybody expects.
 ```js
 // NOTICE: returning false prevents ONLY default action
 DOM.find("a").on("click", function() { return false; });
 ```
+
 ### Clean event triggering
-In better-dom there is no shortcuts like `click()`, `focus()`, `submit()` etc. that exist in legacy APIs and have inconsistent behavior in browsers. The only way to execute a default action is to use the **fire** method, that does it when no related listener has returned `false`:
+better-dom has none of the shortcuts that exist in legacy APIs and that behave inconsistently across browsers, like `click()`, `focus()`, `submit()` etc. The only way to call them is to use the `fire` method, which executes the default action when no listener has returned `false`:
 ```js
 link.fire("click"); // clicks on the link
 link.on("click", function() { return false });
@@ -38,9 +49,15 @@ link.fire("click"); // triggers the handler above but doesn't do a click
 ```
 
 ### Callback systems are brittle
-There are no callback arrays, so any event listener can't break another one (read a [nice article](http://dean.edwards.name/weblog/2009/03/callbacks-vs-events/) for additional details).
+There are no callback arrays, so any event listener can't break another one (read a [nice article by Dean Edwards on the topic](http://dean.edwards.name/weblog/2009/03/callbacks-vs-events/) for additional details).
 ```js
 DOM.ready(function() { throw Error("exception in a bad code"); });
 // NOTICE: you'll always see the message in console
 DOM.ready(function() { console.log("Nothing can break your code") });
 ```
+
+### stopPropagation is evil
+I do share [Peter Michaux’s point of view](http://michaux.ca/articles/javascript-warning-words):
+> stopPropagation breaks the ability of listeners related to some other task to do their work. Any one particular handler should not have this much control.
+
+If you need to call `stopPropagation` in an event handler in 95% situations you are doing something wrong. Solutions that utilize this function becomes to be complex, moreover they introduce compatibility problems. That's why it's _not possible to call `stopPropagation`_ in better-dom. And this is not a bug _it's a feature_.
