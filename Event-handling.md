@@ -15,7 +15,7 @@ var button = DOM.find("#foo");
 
 button.on("click", handleButtonClick, ["button"]);
 ```
-By default, the event handler passes the `["target", "defaultPrevented"]` array, so no need to add the last argument to get access to these properties:
+By default, the event handler passes the `["target", "defaultPrevented"]` (in better-dom 1.7 `["target", "currentTarget", "defaultPrevented"]`) array, so no need to add the last argument to get access to these properties:
 ```js
 button.on("click", function(target, canceled) {
   // handle button click here
@@ -23,7 +23,7 @@ button.on("click", function(target, canceled) {
 ```
 
 ### Late binding
-Late binding is a more flexible alternative to the regular event handlers that [exists in the W3C’s standard](http://www.w3.org/TR/DOM-Level-2-Events/events.html#Events-EventListener-handleEvent). It could be useful when you need frequent on and off method calls.
+Late binding is a more flexible alternative to the regular event handlers that [exists in the W3C’s standard](http://www.w3.org/TR/DOM-Level-2-Events/events.html#Events-EventListener-handleEvent). It could be useful when you need frequent `on` and `off` method calls.
 ```js
 button._handleButtonClick = function() { alert("click!"); };
 
