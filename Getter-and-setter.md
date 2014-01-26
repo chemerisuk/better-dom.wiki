@@ -1,9 +1,6 @@
-Native DOM has notion of element attributes and properties which could behave strange in some cases. Unfortunately most of current frameworks don't fix this confusion.
+Vanilla DOM has the concept of attributes and properties of elements that could behave differently:
 
-### Element attributes and properties are different
-
-Let's look at the example below:
-```
+```js
 ...
 <a href="/chemerisuk/better-dom" id="better-dom" data-test="test">better-dom</a>
 ...
@@ -21,13 +18,12 @@ link.getAttribute("href"); // => "abc"
 </script>
 ```
 
-So element _attribute_ value returns exact string which exists in your html. On the other hand element _property_ could have special behavior (like generation of full url string in the example above). And such behavior could be really surprising sometimes.
+An __attribute value__ is equal to the appropriate string in HTML, while the __element property__ with the same name could have some special behavior, such as generating the fully qualified URL in the listing above. These differences can be confusing.
+
+In practice, it’s hard to imagine a practical situation in which such a distinction would be useful. Moreover, the developer should always keep in mind which value (attribute or property) is being used that introduces unnecessary complexity.
 
 ### Getter and setter to rescue
-
-It's hard to imagine a practical situation when such distinction could be useful. Moreover a developer should be careful with what value is used in a particular case. It introduces unnecessary complexity.
-
-So the library fixes this confusion and introduces _smart_ getter and setter.
+In better-dom, things are clearer. Every element has only __smart getter and setter__.
 
 ```js
 var link = DOM.find("#better-dom");
@@ -38,11 +34,13 @@ link.get("href"); // => "https://github.com/chemerisuk/better-dom/wiki/Getter-an
 link.get("data-attr"); // => "test"
 ```
 
+In the first step, it does a property lookup, and if it’s defined, then it’s used for manipulation. Otherwise, getter and setter work with the appropriate attribute of the element. For booleans (`checked`, `selected`, etc.), you can just use `true` or `false` to update the value: Changing such a property on an element would trigger the appropriate attribute (native behavior) to be updated.
+
 ### Element's "value" shortcut
-Getter and setter have a special syntax for such common operations like setting `innerHTML` or `value`:
+Getter and setter have a special syntax for such popular operations such as setting `innerHTML` or `value`:
 ```js
 input.set("better-dom"); // same as input.set("value", "better-dom")
-input.get(); // returns "better-dom"
+input.get(); // returns "value", e.g. "better-dom"
 
 div.set("<p>Live extensions playground</p>"); // same as div.set("innerHTML", "<p>Live extensions playground</p>")
 div.get(); // returns "<p>Live extensions playground</p>"
