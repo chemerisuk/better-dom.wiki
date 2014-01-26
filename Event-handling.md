@@ -33,6 +33,9 @@ button._handleButtonClick = null;
 button.fire("click"); // shows nothing
 ```
 
+### Improved currentTarget (in better-dom 1.7)
+I have a [separate article about `currentTarget` improvement](https://github.com/chemerisuk/better-dom/wiki/Improved-currentTarget). To cut in short: in event handlers with selector, __`currentTarget` always matches the event selector__.
+
 ### Correct return false interpretation
 jQuery has strange behavior of event handler that returns false which is a [cause of confusion](http://fuelyourcoding.com/jquery-events-stop-misusing-return-false/) for a lot of people. Additionally to preventing a default action it [stops propagation](http://api.jquery.com/on/#event-handler) and this is not acceptable. Therefore the better-dom library has standards-based behavior and does what everybody expects.
 ```js
