@@ -1,11 +1,11 @@
-jQuery knows a concept called “live events”. Using the idea of event delegation they enabled developers to handle existing and future elements. But there are a lot of cases when more flexibility is required. For example, delegated events fall short when the DOM needs to be mutated in order to initialize a widget. Therefore I'd like to introduce Live Extensions.
+jQuery knows a concept called “live events”. Using the idea of event delegation they enabled developers to handle existing and future elements. But there are a lot of cases when more flexibility is required. For example, delegated events fall short when the DOM needs to be mutated in order to initialize a widget. Therefore I'd like to introduce live extensions.
 
 There are only two methods to deal with: `DOM.extend` and `DOM.mock`.
 
 ## DOM.extend
-`DOM.extend` declares a Live Extension. It accepts CSS selector as the first argument which defines what elements you want to capture. General advice: try to make the selector simpler. Ideally you should only use a tag name, class or attribute with or without a value or their combinations with each other. These selectors can be tested quicker without calling an expensive `matchesSelector` method.
+`DOM.extend` declares a live extension. It accepts CSS selector as the first argument which defines what elements you want to capture. General advice: try to make the selector simpler. Ideally you should only use a tag name, class or attribute with or without a value or their combinations with each other. These selectors can be tested quicker without calling an expensive `matchesSelector` method.
 
-The second argument is a Live Extension definition. All properties of the object will be mixed with an element wrapper interface except `constructor` and event handlers.
+The second argument is a live extension definition. All properties of the object will be mixed with an element wrapper interface except `constructor` and event handlers.
 
 Let’s look at a simple example. Assuming we have an element like below on a web page:
 
@@ -13,7 +13,7 @@ Let’s look at a simple example. Assuming we have an element like below on a we
 <div class="signin-form modal-dlg">...</div>
 ```
 
-The task is to show it as a modal dialog which should work for any existing and future content. This is how the Live Extension could look like:
+The task is to show it as a modal dialog which should work for any existing and future content. This is how the live extension could look like:
 
 ```js
 DOM.extend(".modal-dlg", {
@@ -46,9 +46,9 @@ DOM.find(".signin-btn").on("click", function() {
 ## The constructor property
 Constructor is usually the place where you attach event handlers and perform DOM mutations where necessary. When the function is finished all methods that begin with “on” or “do” followed by an uppercase letter, event handlers, will be removed from the element wrapper’s interface.
 
-General advice is do not rely on a moment of time when an extension is initialized. The actual initialization of a Live Extension varies across browsers.
+General advice is do not rely on a moment of time when an extension is initialized. The actual initialization of a live extension varies across browsers.
 
-Let’s update our `.signin-form` Live Extension to handle click on a close button and `ESC` key:
+Let’s update our `.signin-form` live extension to handle click on a close button and `ESC` key:
 
 ```js
 DOM.extend(".modal-dlg", {
@@ -78,7 +78,7 @@ DOM.extend(".modal-dlg", {
 });
 ```
 
-Despite the Live Extension contains methods `onClose` and `onKeyDown` they won’t be mixed into the element wrapper interface:
+Despite the live extension contains methods `onClose` and `onKeyDown` they won’t be mixed into the element wrapper interface:
 
 ```js
 var signinForm = DOM.find(".signin-form");
@@ -106,8 +106,8 @@ The `"*"` selector has special behavior: all extension declaration properties wi
 
 **Never pass more specific selectors like ".some-class *"** into `DOM.extend` because they do not have the behavior above and therefore they are slow.
 
-## Multiple Live Extensions on the same element
-Sometimes it makes sense to split a large Live Extension into several pieces to reduce complexity. For instance you may have an element like below on your page:
+## Multiple live extensions on the same element
+Sometimes it makes sense to split a large live extension into several pieces to reduce complexity. For instance you may have an element like below on your page:
 
 ```html
 <div class="infinite-scroll chat"></div>
@@ -118,7 +118,7 @@ There are two different extensions attached to it. The `.infinite-scroll` extens
 But be accurate with multiple extensions: despite all event handlers are removed from interface you still might have public methods that intersect with each other.
 
 ## Inheritance
-Live Extensions respect declaration order and you can use this fact to develop your own component hierarchy. Late binding helps to declare overridable event handlers and method overloading allows to redefine a method implementation in a child extension:
+Live extensions respect declaration order and you can use this fact to develop your own component hierarchy. Late binding helps to declare overridable event handlers and method overloading allows to redefine a method implementation in a child extension:
 
 ```js
 DOM.extend(".my-widget", {
@@ -143,13 +143,13 @@ As you may noticed the `.my-button` extension does not attach a click listener, 
 While spreading functionality across multiple modules is possible, this is not recommended in everyday use. Double check if you really need to go in this direction, because it’s the most complex one.
 
 ## Writing tests with DOM.mock
-One requirement for a high quality widget is test coverage. New elements are captured by a Live Extension asynchronously, so it’s not easy just to make them in memory. To solve the problem better-dom has the `DOM.mock` function. 
+One requirement for a high quality widget is test coverage. New elements are captured by a live extension asynchronously, so it’s not easy just to make them in memory. To solve the problem better-dom has the `DOM.mock` function. 
 
 ```js
 var myButton = DOM.mock("button.my-button");
 ```
 
-`DOM.mock` creates elements, just like `DOM.create`. On top of that, it synchronously applies the registered Live Extensions to the newly created elements. For even more convenience all wrapper objects created by `DOM.mock` preserve event handlers (e.g. `onClick`), so you can test them.
+`DOM.mock` creates elements, just like `DOM.create`. On top of that, it synchronously applies the registered live extensions to the newly created elements. For even more convenience all wrapper objects created by `DOM.mock` preserve event handlers (e.g. `onClick`), so you can test them.
 
 From time to time you might need to create a “fake” instance of an element. Use `DOM.mock` without arguments to make such kind of object.
 
