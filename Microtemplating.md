@@ -9,7 +9,7 @@ to the equivalent micro template
 ```js
 body.append("ul>li.list-item*3");
 ```
-Because of code size emmet expressions support is only for HTML strings for now. Take a look at the [Emmet cheat sheet](http://docs.emmet.io/cheat-sheet/) for more examples.
+Because of code size emmet expressions support is only for HTML strings for now. Take a look at the [Emmet cheat sheet](http://docs.emmet.io/cheat-sheet/) for more examples, but be aware about the [differences](https://github.com/chemerisuk/better-dom/wiki/Abbreviation-parser-differences-from-the-emmet.io-project).
 
 ### Where to use
 * **DOM.create** could pass Emmet string to create a new element(s).
