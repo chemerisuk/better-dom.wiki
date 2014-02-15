@@ -54,7 +54,11 @@ The Emmet parser supports variables in abbreviations using `${varName}` syntax. 
 2. the dollar (`$`) symbol is also used for [item numbering](http://docs.emmet.io/abbreviations/syntax/#item-numbering-), that makes abbreviations less readable because the dollar symbol meaning depends on context
 3. it looks similar to what [ES6 template strings](http://tc39wiki.calculist.org/es6/template-strings/) have. The problem is that in ES6 such constructions have a very different meaning, it's like a JavaScript code block inside of a string, e.g. you can write `${a + b}`
 
-In better-dom 1.7.1 I decided to use `{varName}` syntax for variables.
+In better-dom 1.7.1 I decided to use `{varName}` syntax for variables:
+
+```js
+DOM.template("option>`{text}`", {text: "hello"}); // => <option>hello</option>
+```
 
 NOTE: the `$` dollar symbol is absent
 
