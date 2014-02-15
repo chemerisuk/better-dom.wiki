@@ -30,10 +30,10 @@ Such escaping is annoying. To make it more pleasant in better-dom 1.7.1 the pars
 DOM.template("a[href=`url`]"); // => <a href="url"></a>
 ```
 
-NOTE: back ticks strings are not supported in the emmet.io parser.
+NOTE: back ticks strings are not supported in the Emmet parser.
 
 ## Back ticks instead of { and } for inner HTML
-The emmet.io uses `{...}` operator to specify inner HTML of an element. Despite it works well abbreviations can look confusing especially in conjunction with variables:
+The Emmet parser uses `{...}` operator to specify inner HTML of an element. Despite it works well abbreviations can look confusing especially in conjunction with variables:
 
 ```html
 option>{${text}} => <option>${text}</option>
@@ -46,6 +46,17 @@ DOM.template("option>`${text}`"); // => <option>${text}</option>
 ```
 
 NOTE: [I submitted this idea to Sergey](https://github.com/emmetio/emmet/issues/271) because ` looks more readable than { and } but note sure if it will be implemented in future.
+
+## Improved syntax for abbreviation variables
+The Emmet parser supports variables in abbreviations using `${varName}` syntax. I've found several issues with it while using in context of the better-dom library:
+
+1. the syntax is too verbose
+2. the dollar (`$`) symbol is also used for [item numbering](http://docs.emmet.io/abbreviations/syntax/#item-numbering-), that makes abbreviations less readable because the dollar symbol meaning depends on context
+3. it looks similar to what [ES6 template strings](http://tc39wiki.calculist.org/es6/template-strings/) have. The problem is that in ES6 such constructions have a very different meaning, it's like a JavaScript code block inside of a string, e.g. you can write `${a + b}`
+
+In better-dom 1.7.1 I decided to use `{varName}` syntax for variables.
+
+NOTE: the `$` dollar symbol is absent
 
 ## No implicit tag names
 There is no support for implicit tag names for now in the better-dom parser.
