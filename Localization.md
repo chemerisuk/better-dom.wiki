@@ -13,11 +13,11 @@ label.i18n("Hello World!"); // displays "Hello World!"
 label.set("lang", "ru"); // now the element displays "Привет мир!"
 ```
 
-You could use parametrized strings via `${param}` variables and retrieve current string when no arguments are specified:
+You could use parametrized strings via `{param}` variables and retrieve current string when no arguments are specified:
 
 ```js
-label.i18n("Hello ${user}!", {user: "Maksim"});
-label.i18n(); // getter, returns "Hello ${user}!"
+label.i18n("Hello {user}!", {user: "Maksim"});
+label.i18n(); // getter, returns "Hello {user}!"
 ```
 ### Behind the scenes
 All strings are actually stored in css and `:before` pseudoelement is used to display them. So the code above actually create several css rules below:
@@ -25,5 +25,5 @@ All strings are actually stored in css and `:before` pseudoelement is used to di
 ```css
 [data-i18n]:before {content: attr(data-i18n)}
 [data-i18n="Hello World!"]:lang(ru):before {content: "Привет мир!"}
-[data-i18n="Hello ${user}!"]:before {content: "Hello " attr(data-user) "!"}
+[data-i18n="Hello {user}!"]:before {content: "Hello " attr(data-user) "!"}
 ```
