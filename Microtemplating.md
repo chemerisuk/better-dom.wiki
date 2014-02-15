@@ -40,20 +40,20 @@ DOM.mock("button.my-button"); // => mocked button
 It's a typical case when you need to create a parametrised element(s) in memory. **DOM.create**, **DOM.template** and **DOM.mock** support optional second argument `varMap` that allows you to specify abbreviation variables. 
 
 ```js
-DOM.create("input[name=${name} value=${val}]", {name: "myname", val: "myval"});
+DOM.create("input[name={name} value={val}]", {name: "myname", val: "myval"});
 // => input[name="myname" value="myval"] with $Element wrapper
 
-DOM.template("a[href=${url}]>{${text}}", {url: "test", text: "hello"});
+DOM.template("a[href={url}]>`{text}`", {url: "test", text: "hello"});
 // => "<a href="test">hello</a>"
 ```
 
 Additionally to regular objects you can use array to make your code more compact:
 
 ```js
-DOM.create("input[name=${0} value=${1}]", ["myname", "myval"]);
+DOM.create("input[name={0} value={1}]", ["myname", "myval"]);
 // => input[name="myname" value="myval"] with $Element wrapper
 
-DOM.template("a[href=${0}]>{${1}}", ["test", "hello"]);
+DOM.template("a[href={0}]>`{1}`", ["test", "hello"]);
 // => "<a href="test">hello</a>"
 ```
 
@@ -63,13 +63,13 @@ These variables internally used as macroses, so additionally to values you can p
 var options = "";
 
 if (category === "red") {
-  options = "option>{#F00}^option>{#A00}^option>{#500}";
+  options = "option>`#F00`^option>`#A00`^option>`#500`";
 } else if (category === "green") {
-  options = "option>{#0F0}^option>{#0A0}^option>{#050}";
+  options = "option>`#0F0`^option>`#0A0`^option>`#050`";
 }
 ...
 
-DOM.create("option[name=color]>${0}", [options]);
+DOM.create("option[name=color]>{0}", [options]);
 // => $Element wrapper for `<select>` that has different options depending on `category`
 ```
 
