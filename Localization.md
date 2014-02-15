@@ -13,6 +13,7 @@ label.i18n("Hello World!"); // displays "Hello World!"
 label.set("lang", "ru"); // now the element displays "Привет мир!"
 ```
 
+### Variables support
 You could use parametrized strings via `{param}` variables and retrieve current string when no arguments are specified:
 
 ```js
