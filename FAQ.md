@@ -35,3 +35,13 @@ button.on("click", function(target, canceled) {
 
 #### CSS is not the right place to manage language
 The i18n solution doesn’t aim to solve the multilanguage problem for a whole web page. It should be used in small independent widgets or components. For example, common validity messages for a form validation polyfill, date picker labels etc.
+
+
+#### Is there a way to find a “DOM” element using a a native element?
+Sure, `DOM.create` supports passing a native `Element` objects:
+
+```js
+var foo = DOM.create(document.getElementById("foo"));
+// jQuery example
+var foo = DOM.create($("#foo")[0]); 
+```js
