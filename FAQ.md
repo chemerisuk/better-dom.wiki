@@ -44,4 +44,4 @@ Sure, `DOM.create` supports passing a native `Element` objects:
 var foo = DOM.create(document.getElementById("foo"));
 // jQuery example
 var foo = DOM.create($("#foo")[0]); 
-```js
+```
