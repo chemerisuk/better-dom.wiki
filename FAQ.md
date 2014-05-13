@@ -12,7 +12,7 @@ foo.legacy(function(node) {
 ```
 
 #### Can I use utility functions from Underscore or Lo-dash?
-Sure, and you don't need something like `$` function:
+Sure, and you don't need to wrap iterated elements into something like `$` function:
 ```js
 _.find(links, function(el) { return el.get("title") === "stop" });
 ```
@@ -26,22 +26,18 @@ function handleKeyDown(which, shiftKey) {
  
 input.on("keydown", handleKeyDown, ["which", "shiftKey"]);
 ```
-By default the argument is `["target", "defaultPrevented"]` (in better-dom 1.7 - `["target", "currentTarget", "defaultPrevented"]`), so no need to add the last argument to get access to these properties:
+By default the argument is `["target", "currentTarget", "defaultPrevented"]`, so no need to add the last argument to get access to these properties:
 ```js
-button.on("click", function(target, canceled) {
+button.on("click", function(target, currentTarget, canceled) {
   // handle button click here
 });
 ```
 
-#### CSS is not the right place to manage language
-The i18n solution doesn’t aim to solve the multilanguage problem for a whole web page. It should be used in small independent widgets or components. For example, common validity messages for a form validation polyfill, date picker labels etc.
-
-
-#### Is there a way to find a “DOM” element using a a native element?
+#### Is there a way to find a “DOM” element using a native element?
 Sure, `DOM.create` supports passing a native `Element` objects:
 
 ```js
 var foo = DOM.create(document.getElementById("foo"));
-// jQuery example
+// a jQuery bridge example
 var foo = DOM.create($("#foo")[0]); 
 ```
