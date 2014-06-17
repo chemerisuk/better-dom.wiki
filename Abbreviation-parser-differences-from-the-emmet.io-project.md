@@ -64,3 +64,6 @@ NOTE: the `$` dollar symbol is absent in abbreviation variables.
 
 ## No implicit tag names
 There is no support for implicit tag names for now in the better-dom parser.
+
+### See also
+[Microtemplating](https://github.com/chemerisuk/better-dom/wiki/Microtemplating)
