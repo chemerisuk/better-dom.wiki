@@ -11,7 +11,7 @@ body.append("ul>li.list-item*3");
 ```
 Because of code size emmet expressions support is only for HTML strings for now. Take a look at the [Emmet cheat sheet](http://docs.emmet.io/cheat-sheet/) for more examples, but be aware about the [differences](https://github.com/chemerisuk/better-dom/wiki/Abbreviation-parser-differences-from-the-emmet.io-project).
 
-### Where to use
+## Where to use
 * **DOM.create** could pass Emmet string to create a new element(s).
 ```js
 DOM.create("a.star-link>i.icon-star"), // => $Element wrapper for `<a>`
@@ -36,7 +36,7 @@ link.prepend("em>span.prepend");
 DOM.mock("button.my-button"); // => mocked button
 ```
 
-### Abbreviation variables
+## Abbreviation variables
 It's a typical case when you need to create a parametrised element(s) in memory. **DOM.create**, **DOM.template** and **DOM.mock** support optional second argument `varMap` that allows you to specify abbreviation variables. 
 
 ```js
@@ -73,12 +73,12 @@ DOM.create("option[name=color]>{0}", [options]);
 // => $Element wrapper for `<select>` that has different options depending on `category`
 ```
 
-### Do not be crazy with microtemplates!
+## Do not be crazy with microtemplates!
 Several recommendations from the [emmet docs](http://docs.emmet.io/):
 
 > Abbreviations are not a template language, they don’t have to be “readable”, they have to be “quickly expandable and removable”.
 
 > You don’t really need to write complex abbreviations. Stop thinking that “typing” is the slowest process in web-development. You’ll quickly find out that constructing a single complex abbreviation is much slower and error-prone than constructing and typing a few short ones.
 
-### See also
+## See also
 [Abbreviation parser differences from the emmet.io project](https://github.com/chemerisuk/better-dom/wiki/Abbreviation-parser-differences-from-the-emmet.io-project)
