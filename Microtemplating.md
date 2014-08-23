@@ -1,15 +1,15 @@
 Html strings are annoyingly verbose. Let's fix that with [Emmet](http://emmet.io/). Compare the HTML string:
 
 ```js
-body.append("<ul><li class='list-item'></li><li class='list-item'></li><li class='list-item'></li></ul>");
+DOM.create("<ul><li class='list-item'></li><li class='list-item'></li><li class='list-item'></li></ul>");
 ```
 
 to the equivalent micro template
 
 ```js
-body.append("ul>li.list-item*3");
+DOM.create("ul>li.list-item*3");
 ```
-Because of code size emmet expressions support is only for HTML strings for now. Take a look at the [Emmet cheat sheet](http://docs.emmet.io/cheat-sheet/) for more examples, but be aware about the [differences](https://github.com/chemerisuk/better-dom/wiki/Abbreviation-parser-differences-from-the-emmet.io-project).
+Take a look at the [Emmet cheat sheet](http://docs.emmet.io/cheat-sheet/) for more examples, but be aware about the [differences](https://github.com/chemerisuk/better-dom/wiki/Abbreviation-parser-differences-from-the-emmet.io-project).
 
 ## Where to use
 * **DOM.create** could pass Emmet string to create a new element(s).
@@ -22,13 +22,6 @@ DOM.create("li*5"); // => $Elements wrapper for 5 `<li>` elements
 DOM.template("a+b"); // => "<a></a><b></b>"
 DOM.template("select>option[value=$]*2"); 
 // => "<select><option value="1"></option><option value="2"></option></select>"
-```
-* Any manipulation method could accept emmet strings as well
-```js
-link.after("b.after");
-link.before("b#before-1", "b#before-2");
-link.append("i[data-append=true]");
-link.prepend("em>span.prepend");
 ```
 * **DOM.mock** accepts the same arguments as **DOM.create** and can be used to [test a live extension](https://github.com/chemerisuk/better-dom/wiki/Live-extensions#wiki-writing-tests-with-dommock):
 
