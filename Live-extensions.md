@@ -1,11 +1,13 @@
-jQuery knows a concept called “live events”. Using the idea of event delegation they enabled developers to handle existing and future elements. But there are a lot of cases when more flexibility is required. For example, delegated events fall short when the DOM needs to be mutated in order to initialize a widget. Therefore I'd like to introduce live extensions.
-
 There are only two methods to deal with: `DOM.extend` and `DOM.mock`.
 
 ## DOM.extend
-`DOM.extend` declares a live extension. It accepts CSS selector as the first argument which defines what elements you want to capture. General advice: try to make the selector simpler. Ideally you should only use a tag name, class or attribute with or without a value or their combinations with each other. These selectors can be tested quicker without calling an expensive `matchesSelector` method.
+`DOM.extend` declares a live extension. It accepts CSS selector as the first argument which defines what elements you want to capture.
+
+General advice: try to make the selector simpler. Ideally you should only use a tag name, class or attribute with or without a value or their combinations with each other. These selectors can be tested quicker without calling an expensive `matchesSelector` method.
 
 The second argument is a live extension definition. All properties of the object will be mixed with an element wrapper interface except `constructor` and event handlers.
+
+## A modal dialog live extension
 
 Let’s look at a simple example. Assuming we have an element like below on a web page:
 
@@ -13,7 +15,7 @@ Let’s look at a simple example. Assuming we have an element like below on a we
 <div class="signin-form modal-dlg">...</div>
 ```
 
-The task is to show it as a modal dialog which should work for any existing and future content. This is how the live extension could look like:
+The task is to show it as a modal dialog which should work for any __existing and future content__. This is how the live extension could look like:
 
 ```js
 DOM.extend(".modal-dlg", {
@@ -21,6 +23,8 @@ DOM.extend(".modal-dlg", {
     var backdrop = DOM.create("div.modal-dlg-backdrop");
     // using bind to store reference to backdrop internally
     this.showModal = this.showModal.bind(this, backdrop);
+    // append backdrop to the DOM
+    DOM.find("body").append(backdrop);
     // we will define event handlers later
   },
   showModal: function(backdrop) {
@@ -30,21 +34,8 @@ DOM.extend(".modal-dlg", {
 });
 ```
 
-Now you can access the public method `showModal` in any (present or future) element that has the `modal-dog` class (in our case this is the `signin-form` div):
-
-```js
-var signinForm = DOM.find(".signin-form");
-
-DOM.find(".signin-btn").on("click", function() {
-  // the signin button doesn’t have the modal-dlg class
-  // so it’s interface doesn’t contain the showModal method
-  console.log(this.showModal); // => undefined
-  signinForm.showModal(); // => shows the signin dialog
-});
-```
-
 ## The constructor property
-Constructor is usually the place where you attach event handlers and perform DOM mutations where necessary. When the function is finished all methods that begin with “on” or “do” followed by an uppercase letter, event handlers, will be removed from the element wrapper’s interface.
+Constructor is usually the place where you attach event handlers and perform DOM mutations where necessary.
 
 General advice is do not rely on a moment of time when an extension is initialized. The actual initialization of a live extension varies across browsers.
 
@@ -78,7 +69,20 @@ DOM.extend(".modal-dlg", {
 });
 ```
 
-Despite the live extension contains methods `onClose` and `onKeyDown` they won’t be mixed into the element wrapper interface:
+## Public methods and event handlers
+`showModal` above is a _public method_. You can access it in any (present or future) element that has the `modal-dlg` class:
+
+```js
+var signinForm = DOM.find(".signin-form");
+
+DOM.find(".signin-btn").on("click", function() {
+  signinForm.showModal(); // => shows the signin dialog
+});
+```
+
+In a live extension definition any property that starts with `on` or `do` plus an upper case letter are called _events handlers_. They have a special behaviour: when the `constructor` is finished all event handlers are removed from the wrapper's interface.
+
+In our case despite the live extension contains methods `onClose` and `onKeyDown` they won’t be mixed into the element wrapper interface:
 
 ```js
 var signinForm = DOM.find(".signin-form");
@@ -116,31 +120,6 @@ Sometimes it makes sense to split a large live extension into several pieces to 
 There are two different extensions attached to it. The `.infinite-scroll` extension implements a well-known infinite scroll pattern, e.g. it’s responsible for loading a new content. The `.chat` extension shows tooltips when a user hovers over a userpic, adds smiles into messages etc.
 
 But be accurate with multiple extensions: despite all event handlers are removed from interface you still might have public methods that intersect with each other.
-
-## Inheritance
-Live extensions respect declaration order and you can use this fact to develop your own component hierarchy. Late binding helps to declare overridable event handlers and method overloading allows to redefine a method implementation in a child extension:
-
-```js
-DOM.extend(".my-widget", {
-  constructor: function() {
-    this.on("click", "_handleClick");
-  },
-  showMessage: function() { }
-});
-
-DOM.extend(".my-button", {
-  _handleClick: function() {
-    console.log("I am a button!");
-  },
-  showMessage: function() {
-    alert("I am a button message!");
-  }
-});
-```
-
-As you may noticed the `.my-button` extension does not attach a click listener, but it works fine because the registration was done using late binding instead of a simple event handler in `.my-widget`. [Late binding](https://github.com/chemerisuk/better-dom/wiki/Event-handling#wiki-late-binding) is a perfect choice here: even if a child doesn’t implement `_handleClick` there won’t errors, the handler will be just silently ignored.
-
-While spreading functionality across multiple modules is possible, this is not recommended in everyday use. Double check if you really need to go in this direction, because it’s the most complex one.
 
 ## Writing tests with DOM.mock
 One requirement for a high quality widget is test coverage. New elements are captured by a live extension asynchronously, so it’s not easy just to make them in memory. To solve the problem better-dom has the `DOM.mock` function. 
