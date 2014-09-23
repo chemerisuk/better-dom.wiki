@@ -1,13 +1,13 @@
-There are only two methods to deal with: `DOM.extend` and `DOM.mock`.
+There are only two methods to deal with: `DOM.extend` and `DOM.mock`. The second one is used for tests. In other words to get your task done you need to understand how `DOM.extend` works.
 
 ## DOM.extend
-`DOM.extend` declares a live extension. It accepts CSS selector as the first argument which defines what elements you want to capture.
+`DOM.extend` declares a live extension. It accepts a CSS selector as the first argument that defines what elements you want to capture.
 
-General advice: try to make the selector simpler. Ideally you should only use a tag name, class or attribute with or without a value or their combinations with each other. These selectors can be tested quicker without calling an expensive `matchesSelector` method.
+General advice: try to make the selector simpler. Ideally you should only use a tag name, class or attribute with or without a value or their combinations with each other. These selectors can be tested quicker without calling an expensive [`Element#matches`](https://developer.mozilla.org/en-US/docs/Web/API/Element.matches) method.
 
-The second argument is a live extension definition. All properties of the object will be mixed with an element wrapper interface except `constructor` and event handlers.
+The second argument is a live extension definition. All properties of the object will be mixed with an element wrapper interface. Except [private members](#public-and-private-members), that are removed after `constructor` ends.
 
-## A modal dialog live extension
+## Live extension for modal dialog 
 
 Let’s look at a simple example. Assuming we have an element like below on a web page:
 
@@ -69,7 +69,7 @@ DOM.extend(".modal-dlg", {
 });
 ```
 
-## Public methods and event handlers
+## Public and private members
 `showModal` above is a _public method_. You can access it in any (present or future) element that has the `modal-dlg` class:
 
 ```js
@@ -80,9 +80,9 @@ DOM.find(".signin-btn").on("click", function() {
 });
 ```
 
-In a live extension definition any property that starts with `on` or `do` plus an upper case letter are called _events handlers_. They have a special behaviour: when the `constructor` is finished all event handlers are removed from the wrapper's interface.
+In a live extension definition any property that starts with `on` or `do` plus an upper case letter are called _private member_. They have a special behaviour: when the `constructor` is finished all such members are removed from the interface.
 
-In our case despite the live extension contains methods `onClose` and `onKeyDown` they won’t be mixed into the element wrapper interface:
+In our case despite the live extension definition contains methods `onClose` and `onKeyDown` they won’t be mixed into the element wrapper interface:
 
 ```js
 var signinForm = DOM.find(".signin-form");
@@ -166,3 +166,6 @@ describe(".modal-dlg", function() {
   });
 });
 ```
+
+## See also
+[Feature detection for live extensions](https://github.com/chemerisuk/better-dom/wiki/Feature-detection-for-live-extensions)
