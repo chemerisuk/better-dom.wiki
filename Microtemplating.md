@@ -12,25 +12,25 @@ DOM.create("ul>li.list-item*3");
 Take a look at the [Emmet cheat sheet](http://docs.emmet.io/cheat-sheet/) for more examples, but be aware about the [differences](https://github.com/chemerisuk/better-dom/wiki/Abbreviation-parser-differences-from-the-emmet.io-project).
 
 ## Where to use
-* **DOM.create** could pass Emmet string to create a new element(s).
+* **DOM.create[All]** could pass Emmet string to create a new element(s).
 ```js
 DOM.create("a.star-link>i.icon-star"), // => $Element wrapper for `<a>`
 DOM.create("li*5"); // => $Elements wrapper for 5 `<li>` elements 
 ```
 * **DOM.template** could be used for precompilation. It just converts Emmet abbreviation returns HTML string:
 ```js
-DOM.template("a+b"); // => "<a></a><b></b>"
-DOM.template("select>option[value=$]*2"); 
+DOM.emmet("a+b"); // => "<a></a><b></b>"
+DOM.emmet("select>option[value=$]*2"); 
 // => "<select><option value="1"></option><option value="2"></option></select>"
 ```
-* **DOM.mock** accepts the same arguments as **DOM.create** and can be used to [test a live extension](https://github.com/chemerisuk/better-dom/wiki/Live-extensions#wiki-writing-tests-with-dommock):
+* **DOM.mock[All]** accepts the same arguments as **DOM.create[All]** and can be used to [test a live extension](https://github.com/chemerisuk/better-dom/wiki/Live-extensions#wiki-writing-tests-with-dommock):
 
 ```js
 DOM.mock("button.my-button"); // => mocked button
 ```
 
 ## Abbreviation variables
-It's a typical case when you need to create a parametrised element(s) in memory. **DOM.create**, **DOM.template** and **DOM.mock** support optional second argument `varMap` that allows you to specify abbreviation variables. 
+It's a typical case when you need to create a parametrised element(s) in memory. **DOM.create[All]**, **DOM.emmet** and **DOM.mock[All]** support optional second argument `varMap` that allows you to specify abbreviation variables. 
 
 ```js
 DOM.create("input[name={name} value={val}]", {name: "myname", val: "myval"});
