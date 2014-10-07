@@ -121,51 +121,5 @@ There are two different extensions attached to it. The `.infinite-scroll` extens
 
 But be accurate with multiple extensions: despite all event handlers are removed from interface you still might have public methods that intersect with each other.
 
-## Writing tests with DOM.mock
-One requirement for a high quality widget is test coverage. New elements are captured by a live extension asynchronously, so it’s not easy just to make them in memory. To solve the problem better-dom has the `DOM.mock` function. 
-
-```js
-var myButton = DOM.mock("button.my-button");
-```
-
-`DOM.mock` creates elements, just like `DOM.create`. On top of that, it synchronously applies the registered live extensions to the newly created elements. For even more convenience all wrapper objects created by `DOM.mock` preserve event handlers (e.g. `onClick`), so you can test them.
-
-From time to time you might need to create a “fake” instance of an element. Use `DOM.mock` without arguments to make such kind of object.
-
-```js
-console.log(DOM.mock().length); // => 0
-```
-
-A test for the modal dialog live extension introduced earlier could look like this (I use Jasmine):
-
-```js
-describe(".modal-dlg", function() {
-  var dlg, backdrop;
-
-  beforeEach(function() {
-    dlg = DOM.mock("div.modal-dlg");
-    backdrop = DOM.mock();
-  });
-
-  it("should hide itself and backdrop on close", function() {
-    var dlgSpy = spyOn(dlg, "hide"),
-      backdropSpy = spyOn(backdrop, "hide");
-
-    dlg.onClose(backdrop);
-    expect(dlgSpy).toHaveBeenCalled();
-    expect(backdropSpy).toHaveBeenCalled();
-  });
-
-  it("should show itself and backdrop on show", function() {
-    var dlgSpy = spyOn(dlg, "show"),
-      backdropSpy = spyOn(backdrop, "show");
-
-    dlg.showModal(backdrop);
-    expect(dlgSpy).toHaveBeenCalled();
-    expect(backdropSpy).toHaveBeenCalled();
-  });
-});
-```
-
 ## See also
-[Feature detection for live extensions](https://github.com/chemerisuk/better-dom/wiki/Feature-detection-for-live-extensions)
+[Writing tests for a live extension](https://github.com/chemerisuk/better-dom/wiki/Writing-tests-for-a-live-extension)
