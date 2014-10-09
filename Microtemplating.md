@@ -17,7 +17,7 @@ Take a look at the [Emmet cheat sheet](http://docs.emmet.io/cheat-sheet/) for mo
 DOM.create("a.star-link>i.icon-star"), // => $Element wrapper for `<a>`
 DOM.create("li*5"); // => $Elements wrapper for 5 `<li>` elements 
 ```
-* **DOM.template** could be used for precompilation. It just converts Emmet abbreviation returns HTML string:
+* **DOM.emmet** converts Emmet abbreviation into a HTML string:
 ```js
 DOM.emmet("a+b"); // => "<a></a><b></b>"
 DOM.emmet("select>option[value=$]*2"); 
@@ -36,7 +36,7 @@ It's a typical case when you need to create a parametrised element(s) in memory.
 DOM.create("input[name={name} value={val}]", {name: "myname", val: "myval"});
 // => input[name="myname" value="myval"] with $Element wrapper
 
-DOM.template("a[href={url}]>`{text}`", {url: "test", text: "hello"});
+DOM.emmet("a[href={url}]>`{text}`", {url: "test", text: "hello"});
 // => "<a href="test">hello</a>"
 ```
 
@@ -46,7 +46,7 @@ Additionally to regular objects you can use array to make your code more compact
 DOM.create("input[name={0} value={1}]", ["myname", "myval"]);
 // => input[name="myname" value="myval"] with $Element wrapper
 
-DOM.template("a[href={0}]>`{1}`", ["test", "hello"]);
+DOM.emmet("a[href={0}]>`{1}`", ["test", "hello"]);
 // => "<a href="test">hello</a>"
 ```
 
