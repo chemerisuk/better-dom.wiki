@@ -32,7 +32,7 @@ Despite it works the solution is not perfect, because in regular event handlers 
 So why not to make it useful for events with selector? It feels very natural and does not conflict with the spec:
 
 ```js
-DOM.find("#menu").on("click a", ["target", "currentTarget"], function(target, currentTarget) {
+DOM.find("#menu").on("click", "a", ["target", "currentTarget"], function(target, currentTarget) {
     this.findAll("a").removeClass("selected");
     currentTarget.addClass("selected"); // adds the class on clicked <a>
 });
