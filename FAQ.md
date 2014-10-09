@@ -1,14 +1,12 @@
 #### How to access a native DOM element?
-You can use `legacy` method on elements and collections:
-```js
-var foo = DOM.find("#foo");
+Native element is stored in property `[0]`:
 
-foo.legacy(function(node) {
-  // use Hammer library to bind a swipe listener
-  Hammer(node).on("swipe", function(e) {
-    // handle swipe gesture here
-  }); 
-});
+```js
+var body = DOM.find("body");
+
+body[0].addEventListener("click", function() {
+    // handle global click using native style
+}, false);
 ```
 
 #### Can I use utility functions from Underscore or Lo-dash?
@@ -24,20 +22,15 @@ function handleKeyDown(which, shiftKey) {
   // use which to determine key code, and shiftKey to check if the shift key was pressed
 };
  
-input.on("keydown", handleKeyDown, ["which", "shiftKey"]);
-```
-By default the argument is `["target", "currentTarget", "defaultPrevented"]`, so no need to add the last argument to get access to these properties:
-```js
-button.on("click", function(target, currentTarget, canceled) {
-  // handle button click here
-});
+input.on("keydown", ["which", "shiftKey"], handleKeyDown);
 ```
 
 #### Is there a way to find a “DOM” element using a native element?
-Sure, `DOM.create` supports passing a native `Element` objects:
+Sure, just use method `DOM.constructor`:
 
 ```js
-var foo = DOM.create(document.getElementById("foo"));
+// a native bridge example
+var foo = DOM.constructor(document.getElementById("foo"));
 // a jQuery bridge example
-var foo = DOM.create($("#foo")[0]); 
+var foo = DOM.constructor($("#foo")[0]); 
 ```
