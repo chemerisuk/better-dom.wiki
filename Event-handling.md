@@ -1,65 +1,67 @@
-Event handling is a big part of the DOM. There are some features included into the library that help developers to avoid potential issues and keep their code more maintainable.
+In better-dom event listeners are different. There is __no event object__ passed as the first argument.  Also events a __low level__. In other words the library just uses native methods behind the scenes. It helps your code to be compatable with any other library or a framework.
 
-### Get rid of the event object
-Having an event object in element listeners forces a developer who cares about testability to mock the first argument, or to create an extra function that passes only event properties used in the handler.
-```js
-var button = document.getElementById("foo");
+## Registering event listeners
+Use `$Element#on` or `$Element#once` to attach a listener for a particular DOM event. The second method removes the listener after the first event.
 
-button.addEventListener("click", function(e) {
-  handleButtonClick(e.button);
-}, false);
-```
-This is really annoying. What if we extracted the changing part as an argument? This would allow us to get rid of the extra function:
 ```js
-var button = DOM.find("#foo");
-
-button.on("click", handleButtonClick, ["button"]);
-```
-By default, the event handler passes the `["target", "defaultPrevented"]` (in better-dom 1.7 `["target", "currentTarget", "defaultPrevented"]`) array, so no need to add the last argument to get access to these properties:
-```js
-button.on("click", function(target, canceled) {
-  // handle button click here
+list.on("click", function() {
+  // handle event for any element inside
 });
 ```
 
-### Late binding
-Late binding is a more flexible alternative to the regular event handlers that [exists in the W3C’s standard](http://www.w3.org/TR/DOM-Level-2-Events/events.html#Events-EventListener-handleEvent). It could be useful when you need frequent `on` and `off` method calls.
-```js
-button._handleButtonClick = function() { alert("click!"); };
+If you need to listen to event on a particular element add optional selector to filter bubbled inner events:
 
-button.on("click", "_handleButtonClick");
-button.fire("click"); // shows "clicked" message
-button._handleButtonClick = null;
-button.fire("click"); // shows nothing
+```js
+lint.on("click", "li", function() {
+  // handle event for `li` elements
+});
 ```
 
-### Improved currentTarget (in better-dom 1.7)
-I have a [separate article about `currentTarget` improvement](https://github.com/chemerisuk/better-dom/wiki/Improved-currentTarget). To cut in short: in event handlers with selector, __`currentTarget` always matches the event selector__.
+## Event handler arguments
+Since better-dom doesn't provide direct access to the event object, `$Element#on` or `$Element#once` accept extra argument `args` that you can use to grab the attributes. Some of them have extra hooks or bug fixes:
 
-### Correct return false interpretation
-jQuery has strange behavior of event handler that returns false which is a [cause of confusion](http://fuelyourcoding.com/jquery-events-stop-misusing-return-false/) for a lot of people. Additionally to preventing a default action it [stops propagation](http://api.jquery.com/on/#event-handler) and this is not acceptable. Therefore the better-dom library has standards-based behavior and does what everybody expects.
+```js
+lint.on("mousedown", ["target", "button"], function(target, button) {
+  // NOTE: target is a DOM object!
+  target.addClass("selected");
+  // the value of button variable is correct in IE8
+  console.log(button); // => 0 or 1 or 2
+});
+```
+
+For custom events you can send extra data using `$Element#fire`:
+
+```js
+DOM.fire("custom:event", 123, "hey");
+```
+
+Later in your code those arguments can be accessed via numeric values in the `args` array (**starting from 1!**):
+
+```js
+DOM.on("custom:event", [1, 2], function(a, b) {
+    console.log(a); // => 123
+    console.log(b); // => "hey"
+});
+```
+
+Additionally to string or numeric values you can put any kind of object into the `args` array. They will be just passed through into the handler function.
+
+```js
+var myObject = {a: "b"};
+
+DOM.on("click", [myObject], function(obj) {
+    console.log(obj); // => {a: "b"}
+});
+```
+
+## Correct return false interpretation
+jQuery has weird behavior of event handler that returns `false` which is a [cause of confusion](http://fuelyourcoding.com/jquery-events-stop-misusing-return-false/) for a lot of people. Additionally to preventing a default action it [stops propagation](http://api.jquery.com/on/#event-handler) and this is not acceptable. Therefore the better-dom library has standards-based behavior and does what everybody expects.
 ```js
 // NOTICE: returning false prevents ONLY default action
 DOM.find("a").on("click", function() { return false; });
 ```
 
-### Clean event triggering
-better-dom has none of the shortcuts that exist in legacy APIs and that behave inconsistently across browsers, like `click()`, `focus()`, `submit()` etc. The only way to call them is to use the `fire` method, which executes the default action when no listener has returned `false`:
-```js
-link.fire("click"); // clicks on the link
-link.on("click", function() { return false });
-link.fire("click"); // triggers the handler above but doesn't do a click
-```
-
-### Callback systems are brittle
-There are no callback arrays, so any event listener can't break another one (read a [nice article by Dean Edwards on the topic](http://dean.edwards.name/weblog/2009/03/callbacks-vs-events/) for additional details).
-```js
-DOM.ready(function() { throw Error("exception in a bad code"); });
-// NOTICE: you'll always see the message in console
-DOM.ready(function() { console.log("Nothing can break your code") });
-```
-
-### stopPropagation is evil
+## stopPropagation is evil
 I do share [Peter Michaux’s point of view](http://michaux.ca/articles/javascript-warning-words):
 > stopPropagation breaks the ability of listeners related to some other task to do their work. Any one particular handler should not have this much control.
 
