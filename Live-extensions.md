@@ -1,11 +1,11 @@
-There are only two methods to deal with: `DOM.extend` and `DOM.mock`. The second one is used for tests. In other words to get your task done you need to understand how `DOM.extend` works.
+There are only two methods to deal with: `DOM.extend` and `DOM.mock`. The second method is [used for testing](https://github.com/chemerisuk/better-dom/wiki/Writing-tests-for-a-live-extension). In other words to get your task done you need to understand how `DOM.extend` works.
 
 ## DOM.extend
 `DOM.extend` declares a live extension. It accepts a CSS selector as the first argument that defines what elements you want to capture.
 
 General advice: try to make the selector simpler. Ideally you should only use a tag name, class or attribute with or without a value or their combinations with each other. These selectors can be tested quicker without calling an expensive [`Element#matches`](https://developer.mozilla.org/en-US/docs/Web/API/Element.matches) method.
 
-The second argument is a live extension definition. All properties of the object will be mixed with an element wrapper interface. Except [private members](#public-and-private-members), that are removed after `constructor` ends.
+The second argument is a live extension definition. All properties of the object will be mixed with an element wrapper interface. Except [private functions](#public-and-private-functions), that are removed after `constructor` ends.
 
 ## Live extension for modal dialog 
 
@@ -69,7 +69,7 @@ DOM.extend(".modal-dlg", {
 });
 ```
 
-## Public and private members
+## Public members and private functions
 `showModal` above is a _public method_. You can access it in any (present or future) element that has the `modal-dlg` class:
 
 ```js
@@ -80,9 +80,9 @@ DOM.find(".signin-btn").on("click", function() {
 });
 ```
 
-In a live extension definition any property that starts with `on` or `do` plus an upper case letter are called _private member_. They have a special behaviour: when the `constructor` is finished all such members are removed from the interface.
+In a live extension definition any function that starts with `on` or `do` plus an upper case letter are called _private function_. Such function have a special behaviour: when the `constructor` is finished all such members are removed from the interface. Also, __starting from better-dom 2 it preserves `this` always to be the current element__.
 
-In our case despite the live extension definition contains methods `onClose` and `onKeyDown` they won’t be mixed into the element wrapper interface:
+In our case despite the live extension definition contains methods `onClose` and `onKeyDown` they won’t be mixed into the element wrapper interface after `constructor` ends:
 
 ```js
 var signinForm = DOM.find(".signin-form");
@@ -107,6 +107,8 @@ DOM.find("body").gesture("swipe", function() {
 ```
 
 The `"*"` selector has special behavior: all extension declaration properties will be injected directly into the element wrapper prototype except the `constructor` which is totally ignored. So there is no performance penalty that is usually associated with the universal selector.
+
+Obviously it doesn't make sense to put private functions there.
 
 **Never pass more specific selectors like ".some-class *"** into `DOM.extend` because they do not have the behavior above and therefore they are slow.
 
