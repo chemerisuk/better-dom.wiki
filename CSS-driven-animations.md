@@ -6,7 +6,7 @@ In CSS3 we have 2 modules: transitions and animations. Both cover specific use c
 
 In all code examples below the `-webkit-` prefix won't be included, but you have to add it for each property in real code. Or just use [autoprefixer](https://github.com/postcss/autoprefixer) that can handle it for you.
 
-## Animating using CSS3 transitions
+## Using CSS3 transitions
 
 Transitions are useful when you need to animate a change of a specific property (or several properties).
 
@@ -50,7 +50,7 @@ foo.css("position", "").show();
 
 In general try to use CSS3 transitions if possible, because they are easier to undestand although do not have such flexibility as CSS3 animations.
 
-## Animating using CSS3 animations
+## Using CSS3 animations
 
 CSS3 animations provide a wider capabilities for user interaction. On the other hand they are a bit more complex.
 
@@ -77,16 +77,14 @@ Notice, that we use `none` as animation name, because the `animation-name` prope
 
 ```js
 foo.hide("fading", function() {
-    // remove element from the flow when animation is completed
-    foo.css("position", "absolute");
+    // remove element from the flow if your need
 });
 ```
 
 Then we can trigger fade in animation:
 
 ```js
-// restore element in the flow and trigger animation
-foo.css("position", "").show("fading"); 
+foo.show("fading"); 
 ```
 
 For a hidden element better-dom automatically sets `animation-direction: reverse`, therefore `hide` and `show` animations are different.
