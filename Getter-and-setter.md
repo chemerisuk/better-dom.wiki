@@ -1,4 +1,4 @@
-Unlike many others in better-dom there is no concepts like element _attributes_ and element _properties_. Just to remind why legacy DOM is total mess assuming we have element like below on the page:
+Unlike many others in better-dom there is no concepts like element _attributes_ and element _properties_. Just to remind why vanilla DOM is total mess assuming we have element like below on the page:
 
 ```html
 <a href="/chemerisuk/better-dom" id="foo" data-attr="test">better-dom</a>
@@ -7,12 +7,12 @@ Unlike many others in better-dom there is no concepts like element _attributes_ 
 Now let's check what every entity returns:
 
 ```js
-var nativeFoo = document.getElementById("foo");
+var vanillaFoo = document.getElementById("foo");
 
-nativeFoo.href; // => "https://github.com/chemerisuk/better-dom"
-nativeFoo.getAttribute("href"); // => "/chemerisuk/better-dom"
-nativeFoo["data-attr"]; // => undefined
-nativeFoo.getAttribute("data-test"); // => "test"
+vanillaFoo.href; // => "https://github.com/chemerisuk/better-dom"
+vanillaFoo.getAttribute("href"); // => "/chemerisuk/better-dom"
+vanillaFoo["data-attr"]; // => undefined
+vanillaFoo.getAttribute("data-test"); // => "test"
 ```
 
 As we see from the example:
@@ -63,13 +63,44 @@ foo.get("_objAttr"); // => {a: "b"}
 Note: for private properties __you have to use camel cased syntax__ that will be converted into dash-separated.
 
 ## Element 'value' shortcut
-Getter and setter have a special syntax for such popular operations such as setting `innerHTML` or `value`:
-```js
-input.set("better-dom"); 
-// same as input.set("value", "better-dom")
-input.get(); // returns "value", e.g. "better-dom"
+Vanilla DOM has a concept of _empty elements_. Those elements have an important difference from regular: they can't have child nodes. Check an example below:
 
-div.set("<p>Live extensions playground</p>");
-// same as div.set("innerHTML", "<p>Live extensions playground</p>")
-div.get(); // => "<p>Live extensions playground</p>"
+```js
+var vanillaDiv = document.createElement("div");
+
+vanillaDiv.innerHTML = "<b>hello</b>";
+vanillaDiv.innerHTML; // => "<b>hello</b>"
+vanillaDiv.value = "<b>hello</b>";
+vanillaDiv.value; // => undefined
 ```
+
+Now try the same with `<input>`:
+
+```js
+var vanillaInput = document.createElement("input");
+
+vanillaInput.innerHTML = "<b>hello</b>";
+vanillaInput.innerHTML; // => ""
+vanillaInput.value = "<b>hello</b>";
+vanillaInput.value; // => "<b>hello</b>"
+```
+
+In better-dom this problem is solved using a 'value' shortcut:
+
+```js
+var div = DOM.create("div");
+
+div.set("<b>hello</b>");
+div.get();            // => "<b>hello</b>"
+div.get("innerHTML"); // => "<b>hello</b>"
+div.get("value");     // => undefined
+
+var input = DOM.create("input");
+
+input.("<b>hello</b>");
+input.get();            // => "<b>hello</b>"
+input.get("value");     // => "<b>hello</b>"
+input.get("innerHTML"); // => ""
+```
+
+In other words you can use `$Element#get()` and `$Element.set(String)` to make accessing to inner content to be consistent.
