@@ -1,47 +1,75 @@
-Vanilla DOM has the concept of attributes and properties of elements that could behave differently:
+Unlike many others in better-dom there is no concepts like element _attributes_ and element _properties_. Just to remind why legacy DOM is total mess assuming we have element like below on the page:
 
-```js
-...
-<a href="/chemerisuk/better-dom" id="better-dom" data-test="test">better-dom</a>
-...
-<script>
-var link = document.getElementById("better-dom");
-
-link.href; // => "https://github.com/chemerisuk/better-dom"
-link.getAttribute("href"); // => "/chemerisuk/better-dom"
-link["data-test"]; // => undefined
-link.getAttribute("data-test"); // => "test"
-
-link.href = "abc";
-link.href; // => "https://github.com/chemerisuk/better-dom/wiki/Getter-and-setter/abc"
-link.getAttribute("href"); // => "abc"
-</script>
+```html
+<a href="/chemerisuk/better-dom" id="foo" data-attr="test">better-dom</a>
 ```
 
-An __attribute value__ is equal to the appropriate string in HTML, while the __element property__ with the same name could have some special behavior, such as generating the fully qualified URL in the listing above. These differences can be confusing.
-
-In practice, it’s hard to imagine a practical situation in which such a distinction would be useful. Moreover, the developer should always keep in mind which value (attribute or property) is being used that introduces unnecessary complexity.
-
-### Getter and setter to rescue
-In better-dom, things are clearer. Every element has only __smart getter and setter__.
+Now let's check what every entity returns:
 
 ```js
-var link = DOM.find("#better-dom");
+var nativeFoo = document.getElementById("foo");
 
-link.get("href"); // => "https://github.com/chemerisuk/better-dom"
-link.set("href", "abc");
-link.get("href"); // => "https://github.com/chemerisuk/better-dom/wiki/Getter-and-setter/abc"
-link.get("data-attr"); // => "test"
+nativeFoo.href; // => "https://github.com/chemerisuk/better-dom"
+nativeFoo.getAttribute("href"); // => "/chemerisuk/better-dom"
+nativeFoo["data-attr"]; // => undefined
+nativeFoo.getAttribute("data-test"); // => "test"
 ```
 
-In the first step, it does a property lookup, and if it’s defined, then it’s used for manipulation. Otherwise, getter and setter work with the appropriate attribute of the element. For booleans (`checked`, `selected`, etc.), you can just use `true` or `false` to update the value: Changing such a property on an element would trigger the appropriate attribute (native behavior) to be updated.
+As we see from the example:
 
-### Element's "value" shortcut
+1. method `getAttribute` always returns exact string that an element has in markup
+2. Property with the same name on the other hand can exist or not
+3. If a property exist, it may have a special behavior, therefore result value can differ from what we have in markup
+
+Similar logic applies to `setAttribute`. A bit complicated, isn't it?
+
+## Getter and setter to rescue
+In better-dom, things are clearer. Every element has only two accessor methods: `$Element#get` and `$Element#set`.
+
+```js
+var foo = DOM.find("#foo");
+
+foo.get("href"); // => "https://github.com/chemerisuk/better-dom"
+foo.get("data-attr"); // => "test"
+```
+
+Algorithm is simple: if an element has a _property_ with an appropriate name, it's returned as a result. Otherwise an _attribute_ value is returned.
+
+## Private properties
+Native DOM doesn't have a concept private data storage associated with a particular element. Well, it has `dataset` in HTML5, but that property introduces unnecessary in 90% of cases side effects, therefor it's slow.
+
+In JavaScript we usually use `_` (underscore) symbol to mark private data. Why can't we use the same syntax for `$Element` too:
+
+```js
+foo.set("_bar", "hello");
+foo.get("_bar"); // => "hello"
+foo.get("_unknown"); // => undefined
+```
+
+If there is no such private property the library tries to find appropriate `data-*` attribute. Parsing of JSON attributes supported as well. For instance, if we have attributes like below:
+
+```
+data-simple="value"
+data-obj-attr=`{"a": "b"}`
+```
+
+Those value can be read using calls like below:
+
+```js
+foo.get("_simple");  // => "value"
+foo.get("_objAttr"); // => {a: "b"}
+```
+
+Note: for private properties __you have to use camel cased syntax__ that will be converted into dash-separated.
+
+## Element 'value' shortcut
 Getter and setter have a special syntax for such popular operations such as setting `innerHTML` or `value`:
 ```js
-input.set("better-dom"); // same as input.set("value", "better-dom")
+input.set("better-dom"); 
+// same as input.set("value", "better-dom")
 input.get(); // returns "value", e.g. "better-dom"
 
-div.set("<p>Live extensions playground</p>"); // same as div.set("innerHTML", "<p>Live extensions playground</p>")
-div.get(); // returns "<p>Live extensions playground</p>"
+div.set("<p>Live extensions playground</p>");
+// same as div.set("innerHTML", "<p>Live extensions playground</p>")
+div.get(); // => "<p>Live extensions playground</p>"
 ```
