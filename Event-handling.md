@@ -61,11 +61,5 @@ jQuery has weird behavior of event handler that returns `false` which is a [caus
 DOM.find("a").on("click", function() { return false; });
 ```
 
-## stopPropagation is evil
-I do share [Peter Michaux’s point of view](http://michaux.ca/articles/javascript-warning-words):
-> stopPropagation breaks the ability of listeners related to some other task to do their work. Any one particular handler should not have this much control.
-
-If you need to call `stopPropagation` in an event handler in 95% situations you are doing something wrong. Solutions that utilize this function becomes to be complex, moreover they introduce compatibility problems. That's why it's _not possible to call `stopPropagation`_ in better-dom. And this is not a bug _it's a feature_.
-
 ## See also
 [Improved currentTarget](https://github.com/chemerisuk/better-dom/wiki/Improved-currentTarget)
