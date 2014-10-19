@@ -54,11 +54,25 @@ DOM.on("click", [myObject], function(obj) {
 });
 ```
 
-## Correct return false interpretation
-jQuery has weird behavior of event handler that returns `false` which is a [cause of confusion](http://fuelyourcoding.com/jquery-events-stop-misusing-return-false/) for a lot of people. Additionally to preventing a default action it [stops propagation](http://api.jquery.com/on/#event-handler) and this is not acceptable. Therefore the better-dom library has standards-based behavior and does what everybody expects.
+## Invoking event methods
+For getting access to methods like `preventDefault` or `stopPropagation` just use appropriate keys:
+
 ```js
-// NOTICE: returning false prevents ONLY default action
-DOM.find("a").on("click", function() { return false; });
+link.on("click", ["preventDefault"], function(cancel) {
+    cancel(); // prevents default action
+});
+
+link.on("click", ["stopPropagation"], function(stop) {
+    stop(); // stops bubbling
+});
+```
+
+For preventing default you can also just `return false` (__it does NOT stop bubbling__ unlike in jQuery):
+
+```js
+link.on("click", function() {
+    return false; // prevents default action
+});
 ```
 
 ## See also
