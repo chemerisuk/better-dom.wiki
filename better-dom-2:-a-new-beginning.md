@@ -17,7 +17,7 @@ Another problem is conflicting method names. I like to follow standards but in c
 
 Last arguments against array-like objects are a code size, maintance and separation of responsibilities. I want `better-dom` to be a minimalistic library for the DOM. Therefore goals like simplifying modification of set of elements, standards-based `Array` methods should be out of scope. They could be solved by existing libraries like [`underscore`](http://underscorejs.org), [`lodash`](http://lodash.com) etc.
 
-As a result `better-dom` version 2 __does NOT have array-like objects anymore__. Every method that might return set of elements now has a `*All` equivalent that returns a _true_ `Array`.
+As a result `better-dom` version 2 __does NOT have array-like objects anymore__. Every method that might return set of elements now has a `*All` equivalent that returns a _true_ array.
 
 ```js
 var links = DOM.createAll("a*3");
@@ -32,3 +32,5 @@ console.log(typeof links.indexOf); // => "function"
 console.log(typeof links.push);    // => "function"
 console.log(Array.isArray(links)); // => true
 ```
+
+Such approach allows to use any existing utility library on large projects, and build-in methods on small ones. Also __you can modify element arrays__ on demand.
