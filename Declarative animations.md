@@ -1,5 +1,3 @@
-_This is a draft Wiki document based on better-dom 2 APIs_
-
 In better-dom animation capabilities are CSS-driven. It means that your animations should be described in CSS. And the role of JavaScript APIs is __to trigger__ and __to connect__ events in your application logic with the animation events.
 
 In CSS3 we have 2 modules: transitions and animations. Both cover specific use cases.
