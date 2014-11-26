@@ -18,13 +18,13 @@ vanillaFoo.getAttribute("data-test"); // => "test"
 As we see from the example:
 
 1. method `getAttribute` always returns exact string that an element has in markup
-2. Property with the same name on the other hand can exist or not
-3. If a property exist, it may have a special behavior, therefore result value can differ from what we have in markup
+2. property with the same name on the other hand can exist or not
+3. if a property exist, it may have a special behavior, therefore result value can be different from what you have in markup
 
 Similar logic applies to `setAttribute`. A bit complicated, isn't it?
 
 ## Getter and setter to rescue
-In better-dom, things are clearer. Every element has only two accessor methods: `$Element#get` and `$Element#set`.
+In better-dom, things are clearer. Every element has only two methods: `$Element#get` and `$Element#set`.
 
 ```js
 var foo = DOM.find("#foo");
@@ -36,7 +36,7 @@ foo.get("data-attr"); // => "test"
 Algorithm is simple: if an element has a _property_ with an appropriate name, it's returned as a result. Otherwise an _attribute_ value is returned.
 
 ## Private properties
-Native DOM doesn't have a concept private data storage associated with a particular element. Well, it has `dataset` in HTML5, but that property introduces unnecessary in 90% of cases side effects, therefor it's slow.
+Native DOM doesn't have a concept private data storage associated with a particular element. Well, it has `dataset` in HTML5, but that property touches the DOM and introduces unnecessary side effects, therefore it's slow.
 
 In JavaScript we usually use `_` (underscore) symbol to mark private data. Why can't we use the same syntax for `$Element` too:
 
@@ -46,7 +46,7 @@ foo.get("_bar"); // => "hello"
 foo.get("_unknown"); // => undefined
 ```
 
-If there is no such private property the library tries to find appropriate `data-*` attribute. Parsing of JSON attributes supported as well. For instance, if we have attributes like below:
+If there is no such private property the library tries to parse appropriate `data-*` attribute. Parsing of JSON attributes supported as well. For instance, if we have attributes like below:
 
 ```
 data-simple="value"
@@ -60,7 +60,7 @@ foo.get("_simple");  // => "value"
 foo.get("_objAttr"); // => {a: "b"}
 ```
 
-Note: for private properties __you have to use camel cased syntax__ that will be converted into dash-separated.
+Note: for private properties __you have to use camel cased syntax__ which will be used to find the appropriate dash-separated attribute name.
 
 ## Element 'value' shortcut
 Vanilla DOM has a concept of _empty elements_. Those elements have an important difference from regular: they can't have child nodes. Check an example below:
@@ -85,22 +85,27 @@ vanillaInput.value = "<b>hello</b>";
 vanillaInput.value; // => "<b>hello</b>"
 ```
 
-In better-dom this problem is solved using a 'value' shortcut:
+In better-dom this problem is solved using a 'value' shortcuts, e.g. when `$Element#get` or `$Element#set` method is called without passing the first argument:
 
 ```js
 var div = DOM.create("div");
+var input = DOM.create("input");
 
 div.set("<b>hello</b>");
 div.get();            // => "<b>hello</b>"
+
+input.set("<b>hello</b>");
+input.get();            // => "<b>hello</b>"
+```
+
+Much simpler, isn't it? If you need to specify which property you want to access, you can always pass the name:
+
+```js
 div.get("innerHTML"); // => "<b>hello</b>"
 div.get("value");     // => undefined
 
-var input = DOM.create("input");
-
-input.("<b>hello</b>");
-input.get();            // => "<b>hello</b>"
 input.get("value");     // => "<b>hello</b>"
 input.get("innerHTML"); // => ""
-```
+``` 
 
 In other words you can use `$Element#get()` and `$Element.set(String)` to make accessing to inner content to be consistent.
