@@ -44,16 +44,6 @@ DOM.on("custom:event", [1, 2], function(a, b) {
 });
 ```
 
-Additionally to string or numeric values you can put any kind of object into the `args` array. They will be just passed through into the handler function.
-
-```js
-var myObject = {a: "b"};
-
-DOM.on("click", [myObject], function(obj) {
-    console.log(obj); // => {a: "b"}
-});
-```
-
 ## Invoking event methods
 For getting access to methods like `preventDefault` or `stopPropagation` just use appropriate keys:
 
