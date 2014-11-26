@@ -29,16 +29,25 @@ lint.on("mousedown", ["target", "button"], function(target, button) {
 });
 ```
 
-For custom events you can send extra data using `$Element#fire`:
+You can send extra data for any event using `$Element#fire`:
 
 ```js
 DOM.fire("custom:event", 123, "hey");
 ```
 
-Later in your code those arguments can be accessed via numeric values in the `args` array (**starting from 1!**):
+Those arguments can be accessed via numeric values in the `args` array (**starting from 1!**):
 
 ```js
 DOM.on("custom:event", [1, 2], function(a, b) {
+    console.log(a); // => 123
+    console.log(b); // => "hey"
+});
+```
+
+Also, they are passed into an event handler by default, so you can skip the array argument for the example above:
+
+```js
+DOM.on("custom:event", function(a, b) {
     console.log(a); // => 123
     console.log(b); // => "hey"
 });
@@ -57,7 +66,7 @@ link.on("click", ["stopPropagation"], function(stop) {
 });
 ```
 
-For preventing default you can also just `return false` (__it does NOT stop bubbling__ unlike in jQuery):
+For preventing default you can also just `return false` shortcut (__it does not stop bubbling__):
 
 ```js
 link.on("click", function() {
