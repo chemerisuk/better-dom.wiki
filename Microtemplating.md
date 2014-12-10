@@ -33,17 +33,17 @@ DOM.mock("button.my-button"); // => mocked button
 It's a typical case when you need to create a parametrised element(s) in memory. **DOM.create[All]**, **DOM.emmet** and **DOM.mock[All]** support optional second argument `varMap` that allows you to specify abbreviation variables. 
 
 ```js
-DOM.create("input[name={name} value={val}]", {name: "myname", val: "myval"});
+DOM.create("input[name=`{name}` value=`{val}`]", {name: "my name", val: "my val"});
 // => input[name="myname" value="myval"] with $Element wrapper
 
 DOM.emmet("a[href={url}]>`{text}`", {url: "test", text: "hello"});
 // => "<a href="test">hello</a>"
 ```
 
-Additionally to regular objects you can use array to make your code more compact:
+Note, that **you need to wrap attribute values with back ticks when they contain spaces**. Additionally to regular objects you can use array to make your code more compact:
 
 ```js
-DOM.create("input[name={0} value={1}]", ["myname", "myval"]);
+DOM.create("input[name=`{0}` value=`{1}`]", ["my name", "my val"]);
 // => input[name="myname" value="myval"] with $Element wrapper
 
 DOM.emmet("a[href={0}]>`{1}`", ["test", "hello"]);
