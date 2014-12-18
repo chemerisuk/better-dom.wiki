@@ -12,7 +12,7 @@ var vanillaFoo = document.getElementById("foo");
 vanillaFoo.href; // => "https://github.com/chemerisuk/better-dom"
 vanillaFoo.getAttribute("href"); // => "/chemerisuk/better-dom"
 vanillaFoo["data-attr"]; // => undefined
-vanillaFoo.getAttribute("data-test"); // => "test"
+vanillaFoo.getAttribute("data-attr"); // => "test"
 ```
 
 As we see from the example:
