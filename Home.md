@@ -1,3 +1,5 @@
+There are several frequently asked questions about better-dom:
+
 #### How to access a native DOM element?
 Native element is stored in property `[0]`:
 
@@ -21,7 +23,8 @@ _.find(links, function(el) {
 The event object is not accessible directly, but you can read its properties by specifying an extra array argument in event handlers:
 ```js
 input.on("keydown", ["which", "shiftKey"], (which, shiftKey) {
-  // use which to determine key code, and shiftKey to check if the shift key was pressed
+  // use which to determine key code, and shiftKey
+  // to check if the shift key was pressed
 });
 ```
 
