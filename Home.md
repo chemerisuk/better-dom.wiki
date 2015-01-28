@@ -12,17 +12,17 @@ body[0].addEventListener("click", function() {
 #### Can I use utility functions from Underscore or Lo-dash?
 Sure, and you don't need to wrap iterated elements into something like `$` function:
 ```js
-_.find(links, function(el) { return el.get("title") === "stop" });
+_.find(links, function(el) {
+  return el.get("title") === "stop";
+});
 ```
 
 #### How to access event object in event listeners?
 The event object is not accessible directly, but you can read its properties by specifying an extra array argument in event handlers:
 ```js
-function handleKeyDown(which, shiftKey) {
+input.on("keydown", ["which", "shiftKey"], (which, shiftKey) {
   // use which to determine key code, and shiftKey to check if the shift key was pressed
-};
- 
-input.on("keydown", ["which", "shiftKey"], handleKeyDown);
+});
 ```
 
 #### Is there a way to find a “DOM” element using a native element?
