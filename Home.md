@@ -1,6 +1,6 @@
 There are several frequently asked questions about better-dom:
 
-#### How to access a native DOM element?
+##### How to access a native DOM element?
 Native element is stored in property `[0]`:
 
 ```js
@@ -11,15 +11,17 @@ body[0].addEventListener("click", function() {
 }, false);
 ```
 
-#### Can I use utility functions from Underscore or Lo-dash?
-Sure, and you don't need to wrap iterated elements into something like `$` function:
+##### Can I use utility functions from Underscore or Lo-dash?
+Sure. Note: you don't need to wrap iterated elements (with something like `$` in jQuery):
 ```js
+var links = DOM.findAll("a");
+
 _.find(links, function(el) {
   return el.get("title") === "stop";
 });
 ```
 
-#### How to access event object in event listeners?
+##### How to access event object in event listeners?
 The event object is not accessible directly, but you can read its properties by specifying an extra array argument in event handlers:
 ```js
 input.on("keydown", ["which", "shiftKey"], (which, shiftKey) {
@@ -28,7 +30,7 @@ input.on("keydown", ["which", "shiftKey"], (which, shiftKey) {
 });
 ```
 
-#### Is there a way to find a “DOM” element using a native element?
+##### Is there a way to find a “DOM” element using a native element?
 Sure, just use method `DOM.constructor`:
 
 ```js
