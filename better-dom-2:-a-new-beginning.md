@@ -3,7 +3,7 @@ From the start I wanted to create a lightweight and fast DOM library with extra 
 Changes that are made in the 2nd version are going to move forward in the direction of compatibility. The changes will require some adaptation for sure but in result code will be easier to understand for anybody who is not familiar with better-dom APIs yet.
 
 ## Real arrays instead of array-like objects
-I like standrards and tried to add standards-based functional methods into the `prototype` of object that representes collection of `$Element`s. Having support for such array-like objects allow to simplify modifications for set of nodes:
+I like standards and tried to add standards-based functional methods into the `prototype` of object that representes collection of `$Element`s. Having support for such array-like objects allow to simplify modifications for set of nodes:
 
 ```js
 links.on("click", function() {
