@@ -1,4 +1,4 @@
-**NOTE: information below is not relevant for better-dom version 3. DOM.emmet was moved from the library into a separate plugin https://github.com/chemerisuk/better-emmet-plugin **
+**NOTE: information below is not relevant for better-dom version 3. DOM.emmet was moved from the library into a separate plugin https://github.com/chemerisuk/better-emmet-plugin**
 
 Html strings are annoyingly verbose. Let's fix that with [Emmet](http://emmet.io/). Compare the HTML string:
 
