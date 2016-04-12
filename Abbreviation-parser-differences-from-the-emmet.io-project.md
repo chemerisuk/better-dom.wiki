@@ -1,4 +1,4 @@
-**NOTE: information below is not relevant for better-dom version 3. DOM.emmet was moved from the library into a separate plugin https://github.com/chemerisuk/better-emmet-plugin **
+** NOTE: information below is not relevant for better-dom version 3. DOM.emmet was moved from the library into a separate plugin https://github.com/chemerisuk/better-emmet-plugin **
 
 In better-dom Emmet abbreviations are used to build complex html strings using a compact syntax. This goal is very different from the [emmet.io](http://emmet.io) project, that aims to improve typing speed in various text editors. Therefore if you want to use abbreviations in context of the better-dom library you should be aware of differences that the `DOM.template` parser has.
 
